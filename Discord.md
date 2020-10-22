@@ -76,6 +76,6 @@ Next, send a `!config DISCORD_GATEWAY_MODULE` and configure what and when to rel
 
 In order to call any commands on the bot from Discord, you must "link" a Discord user and an AO bot user. This works by requesting to be linked to an AO user from Discord and accepting the link on AO-side.
 
-You do this by sending a `!extauth request Nadyita` from Discord to the bot in a direct message if you want to link your current Discord user to the AO character "Nadyita". Obviously, change "Nadyita" to whatever your AO character is.
+You do this by sending a `!extauth request Nadyita` from Discord to the bot **in a direct message** if you want to link your current Discord user to the AO character "Nadyita". Obviously, change "Nadyita" to whatever your AO character is.
 
 Your AO character should have received a message from the bot to either accept or reject the link. Keep in mind that linking these will grant your Discord user essentially the same rights as your AO user. Once connected, you can use commands prefixed by whatever prefix you set from the Discord channel you relay into or with private messages.
