@@ -62,7 +62,7 @@ Get the channel id of the channel you want your bot to send notifications into a
 
 This, again, will be validated immediately. If your Discord bot does not have access to the channel, you should see an error message, disallowing you to pick that channel.
 
-#### Manual way ####
+#### Easy way ####
 
 For this, you need to be connected to the Discord via the gateway module. Just run `!discord notify` and pick a channel. Done.
 
