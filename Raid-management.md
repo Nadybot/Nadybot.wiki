@@ -21,15 +21,77 @@ Once started, the person who started it will automatically join the raid. The bo
 
 In that link, you can also see whether the raid is open (meaning: people can join with `!raid join`) or locked (only a raid leader can add them) as well as if and how points are given for this raid. You can not configure anything but the description when starting the raid. All other parameters are pulled from the default settings which you can see with `!config RAID_MODULE`
 
-## Settings
+# Settings
 
 ![All RAID_MODULE settings](img/raid-settings.png)
 
-* **Add raid initiator to the raid**: If set, the person who started the raid will automatically join the raid.
-*  **Allow auctions only for people in the raid**: If this is set, auctions are only available when a raid is running and only people who joined the raid will be allowed to bid. This does not affect the `!raffle` or `!loot` command!
-*  **Announce the raid periodically**: If this is enabled, the the bot will periodically announce a message like this:
+## Add raid initiator to the raid
+
+If set, the person who started the raid will automatically join the raid.
+
+## Allow auctions only for people in the raid
+
+If this is set, auctions are only available when a raid is running and only people who joined the raid will be allowed to bid. This does not affect the `!raffle` or `!loot` command!
+
+## Announce the raid periodically
+
+If this is enabled, the the bot will periodically announce a message like this:
 ![Raid is running: APFs @ 18:00 UTC :: click to join](img/raid-announcement-msg.jpg)
-* **Announcement interval**: if the last option is enabled, this specifies the interval between 2 consecutive raid announcements. The bot will never announce if there wasn't any message on the private chat since the last announcement in order to prevent spam.
-* **Bidding grace period**: When bidding, timing is essential. To prevent that someone "snipes" a high order in 1s before the end and people don't have time to react, this setting specifies the time that is always available after someone raised the current bid. So if this setting is at 10s, then, if someone raised the offer 5s before the end, the auction is extended, so it will end after 10s instead of 5s.
-* **Duration for auctions**: This is the default duration after which auctions will end unless they are extended by the bidding grace period.
-* **Give raid points based on duration of participation**: If this is enabled, then newly created raids will automatically have a raid point ticker enabled that will give everyone who joined raid points. The interval between giving 1 point is configured with *Point rate, in seconds*.
+
+## Announcement interval
+
+If the **Announce the raid periodically** option is enabled, this specifies the interval between 2 consecutive raid announcements.
+
+**Note**: The bot will never announce the raid if there hasn't been any messages on the private chat since the last announcement in order to prevent spam.
+
+## Bidding grace period
+
+When bidding, timing is essential. To prevent that someone "snipes" a high order in 1s before the end and people don't have time to react, this setting specifies the time that is always available after someone raised the current bid.
+
+**Example**: If this setting is at 10s, then, if someone raised the offer 5s before the end, the auction is extended, so it will end after 10s instead of 5s.
+
+## Duration for auctions
+
+This is the default duration after which auctions will end unless they are extended by the bidding grace period.
+
+## Give raid points based on duration of participation
+
+If this is enabled, then newly created raids will automatically have a raid point ticker enabled that will give everyone who joined raid points.
+The interval between giving 1 point is configured with the **Point rate, in seconds** setting.
+
+## How many raiders to show in top list
+
+The `!points top` command shows the top 25 people point-wise by default. Use this setting if you want to show more or less than 25 people.
+
+## Name of the raid admin/leader rank X
+
+This allows you to configure the names of the 6 new access levels the module brings.
+This is only relevant as it's shown in the `!online` list, it doesn't change anything rights-wise.
+
+## Point rate, in seconds
+
+If the setting **Give raid points based on duration of participation** is enabled, this configures how often people in the raid will get 1 point. If the point rate is set to 90s, then all raiders will get 1 raid point each 90 seconds.
+
+## Refund tax in percent
+
+When giving back points after an auction with the `!bid refund` command (usually used, because someone accidentally bid on something or figured they already had it after the auction was over), by default, 10% of the spent points (rounded up) won't be reimbursed. This setting let's you configure how high the tax percentage should be.
+
+## Share raid points across all alts
+
+Enable this if you want all alts and the main of an account to have combined raid points to bid with. Disable this if you want all alts to keep their separate raid points and bid with their own ones.
+
+**Note**: Changing this setting will *not* affect the current state of raid points. It will *not* automatically combine or split the raid points, so only set this once and then never touch it again.
+
+## Show the name of the top bidder during the auction
+
+If this is enabled, then the name of the person with the highest bid will be shown for everyone to see. Turning this off will only show how high the current top bid is, not the name of the bidder.
+The only reason you want to turn this off is to prevent people from deliberately bidding against a person  they don't like. Not knowing who the current top bidder is makes this impossible.
+
+**Note**: When this setting is disabled, the top bidder will receive a tell that their bid is the highest and also when someone else placed a higher bid.
+
+## Show the names of the rival bidders
+
+Usually, when someone is bidding more in an auction than the current bid, but less than what the top bidder placed as their maximum bid, you only see that the bid goes up, but not who made it go up.
+Enabling this option will show the name of the person who raised the current bid.
+
+The only reason you want to turn this on is to prevent people from deliberately bidding against a person  they don't like without actually needing the item. It will expose them at the cost of anonymity.
