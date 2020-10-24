@@ -19,7 +19,33 @@ Once started, the person who started it will automatically join the raid. The bo
 
 ![!raid start example](img/raid-start.png)
 
-In that link, you can also see whether the raid is open (meaning: people can join with `!raid join`) or locked (only a raid leader can add them) as well as if and how points are given for this raid. You can not configure anything but the description when starting the raid. All other parameters are pulled from the default settings which you can see with `!config RAID_MODULE`
+In that link, you can also see whether the raid is open (meaning: people can join with `!raid join`) or locked (only a raid leader can add them) as well as if and how points are given for this raid. You can not configure anything but the description when starting the raid. All other parameters are pulled from the default settings which you can see with [`!config RAID_MODULE`](#settings)
+
+## `!raid desc <description>`
+
+In order to change the raid's *current* description, use `!raid desc S35 -> S28 -> S13 @ 18:30 UTC`.
+
+## `!raid lock` / `!raid unlock`
+
+To prevent people from joining your raid on their own, you should lock the raid before stepping.
+This way, people can only "join" if a raid leader `!raid add`s them to the raid manually.
+
+You do this to prevent people from receiving raid rewards without actually being there.
+
+When the raid is locked, the raid announcement changes to
+![Nadybot: Raid is running: Testraid :: raid is locked.](img/raid-lock.png)
+
+If you want people to join the raid on their own again, use `!raid unlock` to open it up again.
+
+## `!raid spp <second>`
+
+If you want the members of your raid to receive points for sole participation (e.g. to compensate for waiting or during tower wars), you can enable the [Give raid points based on duration of participation](#give-raid-points-based-on-duration-of-participation) option.
+
+If you want to only use this way of giving points on several occasions, you can use w.g. `!raid spp 90` to give 1 raid point every 90 seconds.
+
+# `!raid announcement <seconds>|off`
+
+To change how often the bot announces the raid on the private chat, use `!raid announce 30` for real spam, or `raid announce off` to turn it off.
 
 # Settings
 
@@ -46,13 +72,13 @@ If the **Announce the raid periodically** option is enabled, this specifies the 
 
 ## Bidding grace period
 
-When bidding, timing is essential. To prevent that someone "snipes" a high order in 1s before the end and people don't have time to react, this setting specifies the time that is always available after someone raised the current bid.
+When bidding, timing is essential. To prevent someone from "sniping" a high order a second before the end and leaving people without time to react, this setting specifies the minimum time that is always available after someone raised the current bid.
 
 **Example**: If this setting is at 10s, then, if someone raised the offer 5s before the end, the auction is extended, so it will end after 10s instead of 5s.
 
 ## Duration for auctions
 
-This is the default duration after which auctions will end unless they are extended by the bidding grace period.
+This is the default duration after which auctions will end unless they are extended by the **Bidding grace period**.
 
 ## Give raid points based on duration of participation
 
@@ -85,13 +111,18 @@ Enable this if you want all alts and the main of an account to have combined rai
 ## Show the name of the top bidder during the auction
 
 If this is enabled, then the name of the person with the highest bid will be shown for everyone to see. Turning this off will only show how high the current top bid is, not the name of the bidder.
-The only reason you want to turn this off is to prevent people from deliberately bidding against a person  they don't like. Not knowing who the current top bidder is makes this impossible.
+The only reason you want to turn this off is to prevent people from deliberately bidding against a person  they don't like. Not knowing who the current top bidder is makes this impossible. An example auction looks like this:
+
+![Example anonymous auction](img/anonymous-auction.png)
 
 **Note**: When this setting is disabled, the top bidder will receive a tell that their bid is the highest and also when someone else placed a higher bid.
 
 ## Show the names of the rival bidders
 
 Usually, when someone is bidding more in an auction than the current bid, but less than what the top bidder placed as their maximum bid, you only see that the bid goes up, but not who made it go up.
+
 Enabling this option will show the name of the person who raised the current bid.
+
+![Example anonymous auction](img/open-rival-auction.png)
 
 The only reason you want to turn this on is to prevent people from deliberately bidding against a person  they don't like without actually needing the item. It will expose them at the cost of anonymity.
