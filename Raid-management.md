@@ -43,7 +43,7 @@ If you want the members of your raid to receive points for sole participation (e
 
 If you want to only use this way of giving points on several occasions, you can use w.g. `!raid spp 90` to give 1 raid point every 90 seconds.
 
-# `!raid announcement <seconds>|off`
+## `!raid announcement <seconds>|off`
 
 To change how often the bot announces the raid on the private chat, use `!raid announce 30` for real spam, or `raid announce off` to turn it off.
 
