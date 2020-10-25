@@ -144,6 +144,24 @@ Use this to get a complete log of the latest 50 point deltas for a player, inclu
 
 ![!points log example](img/points-log-example.png)
 
+## Auctions
+
+The whole concept of raid points would be worthless if there was nothing to spend them on. Which is where loot auctions come into play.
+
+Auctions work the same as on ebay: you specify how much you want to bid at most and the bot will go along the other bids as long as it doesn't have to spend more than that to take the lead.
+
+### `!bid start <item>`
+
+This will start the auction for the item pasted, automatically adding the QL if adding information. By default, only raid leaders or admins can start auctions.
+
+The auction will run for [Duration for auctions](#duration-for-auctions) seconds and the winner will be announced in the private channel.
+
+### `!bid <maximum amount>`
+
+This will instruct the bot to bid up to **&lt;amount&gt;** of your raid points for the item that's currently being auctioned.
+
+**Note**: Bids can only placed via tells to keep them secret.
+
 ## Settings
 
 ![All RAID_MODULE settings](img/raid-settings.png)
