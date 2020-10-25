@@ -15,6 +15,7 @@ The `RAID_MODULE` is designed to be used purely in the private channel of the no
 ## Managing the raid
 
 ### `!raid start`
+
 The raid is started with `!raid start <description>`. A raid must always have a description, whether you want to or not.
 
 Once started, the person who started it will automatically join the raid. The bot will by default continuously inform people in the private channel that a raid is running and give a link to join. Let's start an APF raid:
@@ -66,6 +67,82 @@ Use this to add someone to the raid who forgot to join or who you kicked, becaus
 Use this to remove someone from the raid. Usually people get removed from the raid, because they are afk, died or simply aren't there when a mob was killed and the raiders should get points for the kill.
 
 You then `!raid kick` them, `!raid reward` the raidforce and `!raid add` them once they are back.
+
+## Giving and taking Points
+
+The loot gods giveth and the loot gods taketh. So treat your raid leaders with respect ;o)
+
+Points are either given to the whole raidforce with `raid reward` or to individual players with `points add`. The latter command is usually reserved for raid admins to prevent misuse.
+
+### `!raid reward <points>`
+
+If you want to reward everyone currently in the raid with raid points, use `raid reward 25` to give 25 points to all raiders.
+
+How much points each kill gives is usually decided by the people running the raid bot. 25 seems few to some and a lot to others.
+
+### `!raid punish <points>`
+
+If you want to remove points from all raiders (for example, because you accidentally `!raid reward`ed twice), you can use `!raid punish 25` to remove 25 points from all raiders.
+
+### `!points add <player> <amount> <reason>`
+
+This is considered an admin command. You can use it to directly manipulate the amount of points a player has by adding or removing points to their account. Keep in mind that *everything* is logged when it comes to points. There's literally no way you can mess with someone's points without someone being able to find out.
+
+Having said that, here's what it looks like:
+
+![`!points add` example](img/points-add-example.png)
+
+If you cannot remember the order of the arguments: it doesn't matter if you pass points or name of the target player first, both works.
+
+### `!points rem <player> <amount> <reason>`
+
+This command is identical to the [`!points add`](#points-add-player-amount-reason) command, just that it removes points from someone's account instead of adding them.
+
+## Logging
+
+Nadybot's raid module logs just about everything there is to log. Every state of the raid that changes, every point taken or given is logged with the information who and when.
+
+The module also provides some commands to look at this data, but since it should be considered sensitive, you want to limit it to only raid leaders or admins - whatever you prefer.
+
+### `!raid history`
+
+This will give you a list of the last 50 raids with the information how many participants there were and how many points on average each participant received:
+
+![2020-10-25 08:44:00 - 1 raider with avg. 20 points (details)](img/raid-history-example.png)
+
+The details link will then explain in more detail who received how many points
+
+### `!raid history <number>`
+
+This is the more detailed version that you get when you click on [!raid history](#raid-history)'s details-button:
+
+![!raid history <number> example](img/raid-history-details-example.png)
+
+It will show you how many points each raider received **with !raid reward, !raid punish and points ticker**. It won't take into account points spent on auctions or given via `!points add`/`!points rem`. For this, you should always use the [!raid history &lt;number&gt; &lt;player&gt;](#raid-history-number-player) or [!points log &lt;player&gt;](#points-log-player) commands.
+
+### `!raid history <number> <player>`
+
+This is the most detailed information you can get about the points a single player has received during a raid.
+
+It will show all points received, taken or spent during the raid (and also who gave or took them), so it doesn't necessarily add up to the sum shown with the [!raid history &lt;number&gt;](#raid-history-number) command.
+
+### `!points`
+
+This will simply show you how many raid points you have. If the [Share raid points across all alts](#share-raid-points-across-all-alts) option is set, this will be the shared amount of points for the account, else the raid points that this character has.
+
+Because the information is considered sensitive, it's only available via tell. Using it anywhere else will just give an error message:
+
+![The !points command only works in tells.](img/points-error-example.png)
+
+### `!points <player>`
+
+This command does the same as the [!points](#points) command, but it shows you the points of another player. Needless to say that this command should be reserved for raid leaders or even admins.
+
+### `!points log <player>`
+
+Use this to get a complete log of the latest 50 point deltas for a player, including raid rewards, raid ticker points, points add/rem and also won auctions:
+
+![!points log example](img/points-log-example.png)
 
 ## Settings
 
