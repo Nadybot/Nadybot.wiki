@@ -225,14 +225,14 @@ Other examples:
 
 To prematurely remove a block from a player, because they have either redeemed themselves or bribed you into doing so, use this command to remove either single blocks or all blocks from them.
 
-### `raidblock`
+### `!raidblock`
 
 Shows you all your current blocks and when they will expire.
 
 ![!raidblock example](img/raidblock-example.png)
 
 
-### `raidblock <player>`
+### `!raidblock <player>`
 
 Shows you all the current blocks of another player, when they will expire and who set them and why. Obviously leader/admin-only.
 
