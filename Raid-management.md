@@ -1,6 +1,14 @@
 # The `RAID_MODULE`
 
-Starting with Nadybot 5.0, the old `RAID_MODULE` was renamed `LOOT_MODULE`, because there were actually no commands to manage a raid, but rather to flatroll loot and loot lists to add loot from. The new `RAID_MODULE` is modelled after what we used at Hodorraid but also borrowed some ideas from tnet.
+- [Basic concepts](#basic-concepts)
+- [Managing the raid](#managing-the-raid)
+- [Giving and taking points](#giving-and-taking-points)
+- [Logging](#logging)
+- [Auctions](#auctions)
+- [Puishment by blocking](#punishment-by-blocking)
+- [Settings](#settings)
+
+Starting with Nadybot 5.0, the old `RAID_MODULE` was renamed `LOOT_MODULE`, because there were actually no commands to manage a raid, but rather to flatroll loot and loot lists to add loot from. The new `RAID_MODULE` is modelled after what we use at Hodorraid but also borrowed some ideas from tnet and external input from raid-leader's wishlists.
 
 ## Basic concepts
 
@@ -10,7 +18,7 @@ If you want to use them, the module also provides you with everything needed to 
 
 The module provides you with 6 new ranks (3 raid leader ranks and 3 raid admin ranks) to assign rights tot he different raid commands. The basic idea is that the raid leaders have all the rights to manage raids and admins have additional rights to directly manipulate a raider's raid points. Also, each raid rank allows that person to promote other people to one rank below them. But, of course, you are free to not use the ranks at all or to use them for something else.
 
-The `RAID_MODULE` is designed to be used purely in the private channel of the not due to the rate limits which are enforced on the org channel via tell.
+The `RAID_MODULE` is designed to be used purely in the private channel of the bot due to the rate limits which are enforced on the org channel via tell.
 
 ## Managing the raid
 
@@ -148,7 +156,7 @@ Use this to get a complete log of the latest 50 point deltas for a player, inclu
 
 The whole concept of raid points would be worthless if there was nothing to spend them on. Which is where loot auctions come into play.
 
-Auctions work the same as on ebay: you specify how much you want to bid at most and the bot will go along the other bids as long as it doesn't have to spend more than that to take the lead.
+Auctions work the same as on eBay: you specify how much you want to bid at most and the bot will go along the other bids as long as it doesn't have to spend more than that to take the lead.
 
 ### `!bid start <item>`
 
@@ -158,9 +166,77 @@ The auction will run for [Duration for auctions](#duration-for-auctions) seconds
 
 ### `!bid <maximum amount>`
 
-This will instruct the bot to bid up to **&lt;amount&gt;** of your raid points for the item that's currently being auctioned.
+This will instruct the bot to bid up to **&lt;amount&gt;** of your raid points for the item that's currently being auctioned. The bot will only spend as many points as necessary to win the auction, very much like eBay.
+
+If 2 people placed the same offer, the person who placed first will win.
+
+Thus gradually increasing your offer can cost you raid points.
+
+You can also raise your own maximum offer by just bidding against yourself, this won't change the current bid, just the maximum points you want to spend.
 
 **Note**: Bids can only placed via tells to keep them secret.
+
+### `!bid end`
+
+As an admin, you also have the ability to prematurely end an auction. This will instantly announce the winner. Use this only if it's very obvious that no one else is going to bid higher than the current offer.
+
+### `!bid cancel`
+
+Raid leaders have the ability to cancel the currently running auction with this command. Use this if you accidentally auctioned a wrong item, or someone bid on it who wasn't supposed to.
+
+### `!bid history`
+
+List the last 25 auctions: when, what and who won it.
+
+### `!bid history <search>`
+
+Search through the last auctions for the term **&lt;search&gt;** and display the last 40 auction results for it as well as the highest price ever paid for the item.
+
+**Note**: Some common abbreviations such as *boc*, *acdc*, *vlrd* or *belt* are automatically looked up up as the corresponding item.
+
+## Punishment by blocking
+
+Blocking someone is meant as a softer form of punishment than a full (temporary) `!ban`, because it allows people to redeem and explain themselves.
+
+As all raid command, this is also logged and stored for eternity, even when a block has expired.
+
+### `!raidblock <join|bid|points> <player> [<duration>] <reason>`
+
+In order to block someone from
+
+- Joining the raid (`join`)
+- Bidding on loot (`bid`)
+- Getting points (`points`)
+
+you can use this command to either setup a temporary or permanent block (permanent meaning: until someone lifts the block). Use `!raidblock bid nady 1w Mislooted one time too often` to give Nady (and all their alts) a one-week-ban during which they are forbidden to use the `!bid`-command. Doing so will always give them a message, so everyone knows what's going on:
+
+![!raidblock points example](img/raidblock-points-example.png)
+
+Blocking someone from receiving points will clearly mark this in the popup after a `!raid reward`, so people aren't suspecting that a bug prevents these people from getting raid points.
+
+Other examples:
+
+- `!raidblock join Lerible 1w Constant bickering about how much the ridleaders suck`
+- `!raidblock points Nadya Not getting any points until we found out who messed around with this account`
+
+**Note**: If you leave out the **&lt;duration&gt;**, the block will be permanent.
+
+### `!raidblock rem <player> [join|bid|points]`
+
+To prematurely remove a block from a player, because they have either redeemed themselves or bribed you into doing so, use this command to remove either single blocks or all blocks from them.
+
+### `raidblock`
+
+Shows you all your current blocks and when they will expire.
+
+![!raidblock example](img/raidblock-example.png)
+
+
+### `raidblock <player>`
+
+Shows you all the current blocks of another player, when they will expire and who set them and why. Obviously leader/admin-only.
+
+![!raidblock other example](img/raidblock-other-example.png)
 
 ## Settings
 
