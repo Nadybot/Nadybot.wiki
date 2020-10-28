@@ -4,4 +4,4 @@ This wiki aims to walk you through several different steps of setting up certain
 
 ## Reporting bugs / Requesting features ##
 
-Please use [Gthub Issues](https://github.com/Nadybot/Nadybot/issues) for any bug reports or feature requests you might have. If you are unsure, feel free to contact me in the game, but since I actively play, chances are, you don't know on which character I currently am.
+Please use [Github Issues](https://github.com/Nadybot/Nadybot/issues) for any bug reports or feature requests you might have. If you are unsure, feel free to contact me in the game, but since I actively play, chances are, you don't know on which character I currently am.
