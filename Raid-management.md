@@ -5,7 +5,7 @@
 - [Giving and taking points](#giving-and-taking-points)
 - [Logging](#logging)
 - [Auctions](#auctions)
-- [Puishment by blocking](#punishment-by-blocking)
+- [Punishment by blocking](#punishment-by-blocking)
 - [Settings](#settings)
 
 Starting with Nadybot 5.0, the old `RAID_MODULE` was renamed `LOOT_MODULE`, because there were actually no commands to manage a raid, but rather to flatroll loot and loot lists to add loot from. The new `RAID_MODULE` is modelled after what we use at Hodorraid but also borrowed some ideas from tnet and external input from raid-leader's wishlists.
@@ -90,7 +90,7 @@ How much points each kill gives is usually decided by the people running the rai
 
 ### `!raid punish <points>`
 
-If you want to remove points from all raiders (for example, because you accidentally `!raid reward`ed twice), you can use `!raid punish 25` to remove 25 points from all raiders.
+If you want to remove points from all raiders (for example, because you accidentally `!raid reward` twice), you can use `!raid punish 25` to remove 25 points from all raiders.
 
 ### `!points add <player> <amount> <reason>`
 
@@ -105,6 +105,16 @@ If you cannot remember the order of the arguments: it doesn't matter if you pass
 ### `!points rem <player> <amount> <reason>`
 
 This command is identical to the [`!points add`](#points-add-player-amount-reason) command, just that it removes points from someone's account instead of adding them.
+
+## `!bid refund <player>`
+
+Last but not least, there is a separate command to refund a player the points spend on their last auction, minus a configurable [Refund Tax](#refund-tax-in-percent).
+
+It only works for the last auction of a player and can be given its own access rights in case you want to allow this to more people than you'd like to grant access to the [!points add](#points-add-player-amount-reason)-command.
+
+![Example refund](img/auction-reimburse-example.png)
+
+This command is known as "reimburse", "refund" or "payback" and can be used interchangeably.
 
 ## Logging
 
@@ -122,9 +132,9 @@ The details link will then explain in more detail who received how many points
 
 ### `!raid history <number>`
 
-This is the more detailed version that you get when you click on [!raid history](#raid-history)'s details-button:
+This is the more detailed version that you get when you click on the [!raid history](#raid-history) details-button:
 
-![!raid history <number> example](img/raid-history-details-example.png)
+![!raid history &lt;number&gt; example](img/raid-history-details-example.png)
 
 It will show you how many points each raider received **with !raid reward, !raid punish and points ticker**. It won't take into account points spent on auctions or given via `!points add`/`!points rem`. For this, you should always use the [!raid history &lt;number&gt; &lt;player&gt;](#raid-history-number-player) or [!points log &lt;player&gt;](#points-log-player) commands.
 
@@ -212,7 +222,7 @@ you can use this command to either setup a temporary or permanent block (permane
 
 ![!raidblock points example](img/raidblock-points-example.png)
 
-Blocking someone from receiving points will clearly mark this in the popup after a `!raid reward`, so people aren't suspecting that a bug prevents these people from getting raid points.
+Blocking someone from receiving points will clearly mark this in the pop-up after a `!raid reward`, so people aren't suspecting that a bug prevents these people from getting raid points.
 
 Other examples:
 
@@ -230,7 +240,6 @@ To prematurely remove a block from a player, because they have either redeemed t
 Shows you all your current blocks and when they will expire.
 
 ![!raidblock example](img/raidblock-example.png)
-
 
 ### `!raidblock <player>`
 
@@ -291,7 +300,7 @@ If the setting [Give raid points based on duration of participation](#give-raid-
 
 ### Refund tax in percent
 
-When giving back points after an auction with the `!bid refund` command (usually used, because someone accidentally bid on something or figured they already had it after the auction was over), by default, 10% of the spent points (rounded up) won't be reimbursed. This setting let's you configure how high the tax percentage should be.
+When giving back points after an auction with the [!bid refund](#bid-refund-player) command (usually used, because someone accidentally bid on something or figured they already had it after the auction was over), by default, 10% of the spent points (rounded up) won't be reimbursed. This setting let's you configure how high the tax percentage should be.
 
 ### Share raid points across all alts
 
