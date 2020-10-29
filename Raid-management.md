@@ -1,6 +1,7 @@
 # The `RAID_MODULE`
 
 - [Basic concepts](#basic-concepts)
+- [The new ranks](#the-new-ranks)
 - [Managing the raid](#managing-the-raid)
 - [Giving and taking points](#giving-and-taking-points)
 - [Logging](#logging)
@@ -19,6 +20,40 @@ If you want to use them, the module also provides you with everything needed to 
 The module provides you with 6 new ranks (3 raid leader ranks and 3 raid admin ranks) to assign rights tot he different raid commands. The basic idea is that the raid leaders have all the rights to manage raids and admins have additional rights to directly manipulate a raider's raid points. Also, each raid rank allows that person to promote other people to one rank below them. But, of course, you are free to not use the ranks at all or to use them for something else.
 
 The `RAID_MODULE` is designed to be used purely in the private channel of the bot due to the rate limits which are enforced on the org channel via tell.
+
+## The new ranks
+
+As already said before, enabling the `RAID_MODULE` gives you 6 new ranks to assign rights to, so you should have plenty of freedom to adjust the bot to your needs.
+
+You may find 6 ranks to be overkill, but keep in mind that you don't have to use them or all or them. If you only want 1 Leader and 1 Admin rank, just rename the ranks accordingly and don't promote anyone to the other ranks. As simple as that.
+
+Raid ranks will be shown in the whois, so players know who they need to nag in order to get a raid running.
+
+![raid rank example](img/raidrank-online-example.png)
+
+### `!raidleader add <player> [<rank>]`
+
+Use this to promote &lt;player&gt; to raid leader. If you add the optional &lt;rank&gt;, you can directly promote or demote someone to one of the subranks (1 to 3).
+
+![raid rank example](img/raidrank-example-1.png)
+
+Instead of "add", you can also use "promote", but it might confuse things a bit, because you can also use this command to demote someone:
+
+![!raid rank example 2](img/raidrank-example-2.png)
+
+**Note**: You can only manipulate a player's rank if theirs is lower than your own and only up until, but excluding your own rank. So a Raid Leader 2 can promote someone up to Raid Leader 1.
+
+### `!raidleader rem <player>`
+
+To remove someone from the Raid Leader position (any of the 3), just use this.
+
+### `!raidadmin add <player> [<rank>]`
+
+This is the same as [!raidleader add &lt;player&gt;](#raidleader-add-player-rank), just for Raid Admin ranks.
+
+### `!raidadmin rem <player>`
+
+To remove someone from the Raid Admin position (any of the 3), just use this.
 
 ## Managing the raid
 
