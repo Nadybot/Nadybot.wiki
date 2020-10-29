@@ -31,6 +31,10 @@ Raid ranks will be shown in the whois, so players know who they need to nag in o
 
 ![raid rank example](img/raidrank-online-example.png)
 
+You are completely free to change the names of all 6 ranks as explained in the settinf [Name of the raid/admin leader rank X](#name-of-the-raid-adminleader-rank-x)
+
+So if you want your Raid Leader 1 rank to be called "Raid organizer" or "Noob L33t", then you can do just that and the system will play along and display the rank everywhere.
+
 ### `!raidleader add <player> [<rank>]`
 
 Use this to promote &lt;player&gt; to raid leader. If you add the optional &lt;rank&gt;, you can directly promote or demote someone to one of the subranks (1 to 3).
