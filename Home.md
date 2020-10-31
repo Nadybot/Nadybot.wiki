@@ -8,7 +8,7 @@ Nadybot is not a complete new bot. It is derived from BudaBot 4.0, which was wri
 
 I took over development unofficially and release BudaBot 4.1 and finally 4.2 in my own GitHub space, when I decided it was time to rename the whole project, because the real BudaBot was still officially owned by Tyrence.
 
-I went for the kinda boring name of "Nadybot", because nearly all my paid characters are called "Nady" in one varaition or the other.
+I went for the kinda boring name of "Nadybot", because nearly all my paid characters are called "Nady" in one variation or the other.
 
 By renaming the whole project to "Nadybot", I made it clear that people shouldn't expect compatibility between the two, although Nadybot can run most Budabot modules just fine without modifications, and that Tyrence is not the one to bother with bugs or feature requests.
 
