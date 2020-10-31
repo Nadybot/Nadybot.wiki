@@ -1,3 +1,5 @@
+# Discord integration
+
 Nadybot can interact with Discord in 2 ways:
 
 * Send notifications into a configured channel
@@ -5,7 +7,7 @@ Nadybot can interact with Discord in 2 ways:
 
 Both require a working and registered bot in Discord and an authentication token. For relaying, you also need a permanent connection to the discord gateway which is provided by the `DISCORD_GATEWAY_MODULE`.
 
-### Acquiring a token for your Discord bot ##
+## Acquiring a token for your Discord bot
 
 In order to interact with Discord, you will need a bot account to communicate and log in.
 
@@ -37,7 +39,7 @@ It will instantly try and validate if this is a valid token.
 
 The token you copied will be used to log in as the bot. If you watch your bot's log, it should now show you that the Gateway module logs into the gateway and starts receiving events.
 
-### Configuring notifications ###
+## Configuring notifications
 
 Once you have your Discord access token setup, it is time to choose which Discord channels the bot will use. There's 2 different channels:
 
@@ -48,7 +50,7 @@ Both channels can be the same, but you have the choice to use separate ones.
 
 In order to set these channels, you can either do it manually or use a channel picker.
 
-#### Manual way ####
+### Manual way
 
 First of all, enable the Developer Mode in Discord, so you are able to copy & paste channel IDs, which is needed now.
 
@@ -62,17 +64,17 @@ Get the channel id of the channel you want your bot to send notifications into a
 
 This, again, will be validated immediately. If your Discord bot does not have access to the channel, you should see an error message, disallowing you to pick that channel.
 
-#### Easy way ####
+### Easy way
 
 For this, you need to be connected to the Discord via the gateway module. Just run `!discord notify` and pick a channel. Done.
 
-### Configuring the Discord relay ###
+## Configuring the Discord relay
 
 First, you have to pick the channel to relay into. Do this by issuing a `!discord relay`. You should see a choice list of all channels known to your bot. Pick one.
 
 Next, send a `!config DISCORD_GATEWAY_MODULE` and configure what and when to relay as well as colors to your liking. The bot should start relaying instantly.
 
-### Calling bot commands ###
+## Calling bot commands
 
 In order to call any commands on the bot from Discord, you must "link" a Discord user and an AO bot user. This works by requesting to be linked to an AO user from Discord and accepting the link on AO-side.
 

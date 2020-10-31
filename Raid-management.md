@@ -15,11 +15,13 @@ Starting with Nadybot 5.0, the old `RAID_MODULE` was renamed `LOOT_MODULE`, beca
 
 The raid module revolves around a large group of people (henceforth called `raid`) that does stuff together. Everyone who wants to join the group must `!raid join` on the bot, so the raid leader/admin can then check if everyone is with them.
 
-If you want to use them, the module also provides you with everything needed to auction items to the raid force: rewarding people with points, manipulating them, etc.
+Raid Leaders and Raid Admins will then award points for kills and/or raid participation which the raiders can then use to bid on auctioned loot.
+
+If you want to use this feature, the module also provides you with everything needed to auction items to the raid force: rewarding people with points, manipulating them, etc.
 
 The module provides you with 6 new ranks (3 raid leader ranks and 3 raid admin ranks) to assign rights tot he different raid commands. The basic idea is that the raid leaders have all the rights to manage raids and admins have additional rights to directly manipulate a raider's raid points. Also, each raid rank allows that person to promote other people to one rank below them. But, of course, you are free to not use the ranks at all or to use them for something else.
 
-The `RAID_MODULE` is designed to be used purely in the private channel of the bot due to the rate limits which are enforced on the org channel via tell.
+**Note**: The `RAID_MODULE` is designed to be used purely in the private channel of the bot due to the rate limits which are enforced on the org channel via tell.
 
 ## The new ranks
 
@@ -31,13 +33,13 @@ Raid ranks will be shown in the whois, so players know who they need to nag in o
 
 ![raid rank example](img/raidrank-online-example.png)
 
-You are completely free to change the names of all 6 ranks as explained in the settinf [Name of the raid/admin leader rank X](#name-of-the-raid-adminleader-rank-x)
+You are completely free to change the names of all 6 ranks as explained in the setting [Name of the raid/admin leader rank X](#name-of-the-raid-adminleader-rank-x)
 
 So if you want your Raid Leader 1 rank to be called "Raid organizer" or "Noob L33t", then you can do just that and the system will play along and display the rank everywhere.
 
 ### `!raidleader add <player> [<rank>]`
 
-Use this to promote &lt;player&gt; to raid leader. If you add the optional &lt;rank&gt;, you can directly promote or demote someone to one of the subranks (1 to 3).
+Use this to promote &lt;player&gt; to raid leader. If you add the optional &lt;rank&gt;, you can directly promote or demote someone to one of the sub-ranks (1 to 3).
 
 ![raid rank example](img/raidrank-example-1.png)
 
