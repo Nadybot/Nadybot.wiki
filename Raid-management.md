@@ -241,9 +241,11 @@ List the last 25 auctions: when, what and who won it.
 
 ### `!bid history <search>`
 
-Search through the last auctions for the term **&lt;search&gt;** and display the last 40 auction results for it as well as the highest price ever paid for the item.
+Search through the last auctions for the term **&lt;search&gt;** and display the last 40 auction results for it as well as some statistics for the item(s).
 
-**Note**: Some common abbreviations such as *boc*, *acdc*, *vlrd* or *belt* are automatically looked up up as the corresponding item.
+**Note**: Some common abbreviations such as *boc*, *acdc*, *vlrd* or *belt* are automatically looked up up as the corresponding item:
+
+![bid history acdc](img/bh-result-example.png)
 
 ## Punishment by blocking
 
