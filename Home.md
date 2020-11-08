@@ -6,7 +6,7 @@ This wiki aims to walk you through several different steps of setting up certain
 
 Nadybot is not a complete new bot. It is derived from BudaBot 4.0, which was written by Tyrence who has (as of now) stopped playing and coding for BudaBot.
 
-I took over development unofficially and release BudaBot 4.1 and finally 4.2 in my own GitHub space, when I decided it was time to rename the whole project, because the real BudaBot was still officially owned by Tyrence.
+I took over development unofficially and released BudaBot 4.1 and finally 4.2 in my own GitHub space, when I decided it was time to rename the whole project, because the real BudaBot was still officially owned by Tyrence.
 
 I went for the kinda boring name of "Nadybot", because nearly all my paid characters are called "Nady" in one variation or the other.
 
