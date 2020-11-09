@@ -31,4 +31,26 @@ todo
 
 ## Using NadyUI
 
-todo
+When you open NadyUI, you will see three tabs to the left: Home (the default), Users and Settings.
+
+### Home
+
+The Home section will show general information about the bot, useful for debugging, bug reports and more.
+
+![NadyUI Home Page](img/nadyui-home.png)
+
+### Users
+
+The Users section will list all members in the private channel and org channel. You can sort and group the users by clicking on the arrows at the top of the table.
+
+![NadyUI Online List](img/nadyui-users.png)
+
+### Settings
+
+The settings section allows you to view all modules, toggle entire modules and change settings. Everything is updated in real-time.
+
+It includes time pickers, color pickers, numbers, text, options to choose from and a user-friendly experience that is quite frankly more enjoyable than doing it inside AO.
+
+![NadyUI Settings 1](img/nadyui-settings-1.png)
+
+![NadyUI Settings 2](img/nadyui-settings-2.png)
