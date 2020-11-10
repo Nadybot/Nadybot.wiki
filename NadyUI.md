@@ -41,6 +41,8 @@ The Home section will show general information about the bot, useful for debuggi
 
 ### Users
 
+This requires the `ONLINE_MODULE` to be enabled.
+
 The Users section will list all members in the private channel and org channel. You can sort and group the users by clicking on the arrows at the top of the table.
 
 ![NadyUI Online List](img/nadyui-users.png)
