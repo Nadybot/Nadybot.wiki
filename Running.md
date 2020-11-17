@@ -1,8 +1,10 @@
 # Running the bot
 
-Since I do all my development on Linux and haven't touched Windows in 10 years, I don't know if this bot runs on Windows at all. Chances are it will just run fine, but you might encounter bugs I haven't found and feel like being a beta tester at some point.
+Main development for Nadybot takes place on Linux, but we recently got some Windows VMs and were able to verify that Nadybot works on Windows, but we did not test it as much as we usually would on Linux.
 
-So if you are under Windows, be prepared for a bumpy ride or make sure you are in contact with me first, so we can work on these issues as soon as they come up.
+Since Nadybot does not ship PHP due to licensing reasons, we created a Powershell script to take care of the installation for you. More about that at the bottom of the page.
+
+So if you are under Windows, some things might not work, but please get in touch if they do not and we will be able to fix them.
 
 ## Installation
 
@@ -233,3 +235,19 @@ podman run \
     -e CONFIG_DB_HOST=/tmp \
     quay.io/nadyita/nadybot
 ```
+
+## Running on Windows
+
+### Downloading Nadybot
+
+On Windows, we strongly recommend to use the release bundle that includes all dependencies and will save you one system-wide install. Head [here](https://github.com/Nadybot/Nadybot/releases), download the latest `bundle.zip` and extract it.
+
+### Installing PHP
+
+If you do not have PHP 7.4 or later installed, we advise you to either download it manually or run the Powershell script that does it for you. All you need to do in that case is open the Nadybot folder, run it, wait and confirm the Visual C++ install by hand. GIF below:
+
+![Nadybot Windows PHP Installer](img/windows-install.gif)
+
+### Running the bot
+
+Nadybot ships a `chatbot.bat` file that you can double click to start the bot (as seen at the end of the GIF) and a `chatbot-loop.bat` that does essentially the same but will restart the bot infinitely.
