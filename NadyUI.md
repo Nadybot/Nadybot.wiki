@@ -4,6 +4,8 @@ Nadybot 5 comes with a new internal feature that allows it to provide a webserve
 
 ## Installation
 
+Nadybot ships with the latest stable version of NadyUI by default and will be automatically enabled on initial setup. If for some reason it is disabled, read below.
+
 Installation of NadyUI is fairly straightforward depending on your setup. Type the following commands either in tells to the bot or use the interactive console upon startup.
 
 You can choose between two release channels: `unstable` and `stable`. Stable will always be compatible with the latest available Nadybot version, while unstable might require a development version of Nadybot, but provide more features. Choose what suits your needs.
