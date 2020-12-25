@@ -8,4 +8,4 @@ This is mainly used for raid bots to announce a raid, a PvP offense/defense or s
 
 The bot will simply send a "spam" tell to everyone on its member list not in the private channel and report back who got the message, who blocked it and who read it on the private channel.
 
-Because AO has a very strict rate-limit on sending tells, this doesn't work well if you only use a single bot account. If you want to send *real* mass messages, you will have to use an [AOChatProxy](AOChatProxy.md) and enable `spamBotSupport`.
+Because AO has a very strict rate-limit on sending tells, this doesn't work well if you only use a single bot account. If you want to send *real* mass messages, you will have to use an [AOChatProxy](AOChatProxy) and enable `spamBotSupport`.
