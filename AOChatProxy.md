@@ -55,7 +55,7 @@ WORKER4_PASSWORD=password2
 WORKER4_CHARACTERNAME=Nadybot4
 ```
 
-If your bot is for RK19, replace the port `7105` with `7106`. You can add as many slave-bots as you want to. Note that you do *not* need to add your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.
+If your bot is for RK19, replace the port `7105` with `7106`. You can add as many worker-bots as you want to. Note that you do *not* need to add your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.
 
 Then start the proxy by executing the binary that you downloaded.
 
