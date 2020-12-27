@@ -11,6 +11,7 @@ If you want to support…
 * orgs with more than 1000 members
 * mass messages to more than a handful of people
 * raid bots that perform properly
+* have fast orglist queries
 
 then you will want to use AOChatProxy.
 
@@ -26,35 +27,37 @@ For packets coming from the server, only packets sent to the first proxy bot are
 
 Only one master bot can connect to the proxy at a time. When the proxy detects the connection to the master bot has been dropped, it disconnects all the proxy bots from the ao chat servers. When the master bot makes a new connection it will reconnect the proxy bots to the ao chat servers. This means that when the master bot restarts, the proxy will automatically restart as well, disconnecting all proxy bots and then reconnecting them.
 
-The proxy does not connect the proxy bots to the chat servers until the master bot sends the LoginSelect packet. This is so that the master bot gets all the packets that are sent from the AO chat servers immediately after login is completed.
+The proxy already connects the worker bots to the chat servers, so that when the master bot sends the LoginSelect packet, it will immediately get all the packets that were sent from the AO chat servers after login was completed.
 
 ## Running AOChatProxy
 
 ### Regular Linux
 
-Download the latest `AOChatProxy-x.y.zip` from [its release-page](https://github.com/Budabot/AOChatProxy/releases/latest) and extract the content to where you want the service to reside.
+Download the latest `aochatproxy-*` binary from [its release-page](https://github.com/Nadybot/aochatproxy/releases/latest) and put it into an empty folder where you want the service to reside. If you are on Linux or BSD, make sure to `chmod +x` the binary.
 
-If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.
+***Note:** If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.*
 
-Create a file `config.properties` that looks like this:
+Create a file `.env` that looks like this:
 
 ```ini
-proxyPortNumber=9993
-serverAddress=chat.d1.funcom.com
-serverPortNumber=7105
-spamBotSupport=true
-
-slave1_username=Botaccount
-slave1_password=Botpassword
-slave1_characterName=raidbot1
-slave2_username=Botaccount
-slave2_password=Botpassword
-slave2_characterName=raidbot2
+PROXY_PORT_NUMBER=9993
+SERVER_ADDRESS=chat.d1.funcom.com:7105
+SPAM_BOT_SUPPORT=false
+SEND_TELLS_OVER_MAIN=true
+RELAY_WORKER_TELLS=true
+WORKER1_USERNAME=login
+WORKER1_PASSWORD=password
+WORKER1_CHARACTERNAME=Nadybot1
+WORKER2_CHARACTERNAME=Nadybot2
+WORKER3_CHARACTERNAME=Nadybot3
+WORKER4_USERNAME=login2
+WORKER4_PASSWORD=password2
+WORKER4_CHARACTERNAME=Nadybot4
 ```
 
-If your bot is for RK19, replace the port `7105` with `7106`. You can add as many slave-bots as you want to. Note that you do *not* need to at your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.
+If your bot is for RK19, replace the port `7105` with `7106`. You can add as many slave-bots as you want to. Note that you do *not* need to add your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.
 
-Then start the proxy by executing the `run.sh` that comes with it.
+Then start the proxy by executing the binary that you downloaded.
 
 #### Systemd unit
 
@@ -69,8 +72,7 @@ After=network.target
 Type=simple
 User=the user you want to run this as
 WorkingDirectory=/path/to/aochatproxy/install
-ExecStart=/usr/bin/env java \
-    -cp "./:./lib/*" com.jkbff.ao.chatproxy.Program
+ExecStart=/path/to/aochatproxy/install/aochatproxy
 Restart=always
 RestartSec=5
 
@@ -88,21 +90,16 @@ $vars['proxy_port'] = 9993;
 
 ### Linux with Docker/Podman
 
-For easy setup, I am providing a docker/podman image that you can use to run AOChatProxy: `quay.io/nadyita/aochatproxy:2.6`. Like all my other images, this one is also configured via environment variables:
+For easy setup, I am providing a docker/podman image that you can use to run AOChatProxy: `quay.io/nadyita/aochatproxy:3.0.0`. Like all my other images, this one is also configured via environment variables:
 
 ```shell
 /usr/bin/podman run \
     --rm \
-    -e AO_USERNAME=Nadybot \
-    -e AO_PASSWORD=p4ssw0rd \
-    -e AO_CHARNAME=Nadybot1 \
-    -e AO_CHARNAME_2=Nadybot2 \
-    -e AO_CHARNAME_3=Nadybot3 \
-    -e AO_CHARNAME_4=Nadybot4 \
-    quay.io/nadyita/aochatproxy:2.6
+    --env-file /path/to/your/.env \
+    quay.io/nadyita/aochatproxy:3.0.0
 ```
 
-This will start 4 bots, Nadybot1, 2, 3 and 4, all on the same account and with the same password.
+This will start 4 bots, Nadybot1, 2, 3 and 4, the first 3 on the same account and with the same password, the 4th on its own account.
 
 A systemd unit would look like this:
 
@@ -118,9 +115,9 @@ ExecStartPre=-/usr/bin/docker rm -f "%n"
 ExecStart=/usr/bin/docker run \
         --rm \
         --name "%n" \
-        --env-file /path/to/my/config \
+        --env-file /path/to/your/.env \
         -p 127.0.0.1:9993:9993/tcp \
-        quay.io/nadyita/aochatproxy:2.6
+        quay.io/nadyita/aochatproxy:3.0.0
 ExecStop=-/usr/bin/docker stop "%n"
 ExecStopPost=-/usr/bin/docker rm -f "%n"
 ExecReload=/usr/bin/docker stop "%n"
@@ -167,26 +164,8 @@ WantedBy=multi-user.target
 
 ### Windows
 
-Download the latest `AOChatProxy-x.y.zip` from [its release-page](https://github.com/Budabot/AOChatProxy/releases/latest) and extract the content to where you want the service to reside.
+Download the latest `aochatproxy-windows.exe` binary from [its release-page](https://github.com/Nadybot/aochatproxy/releases/latest) and put it into an empty folder where you want the service to reside.
 
-If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.
+***Note:** If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.*
 
-Create a file `config.properties` that looks like this:
-
-```ini
-proxyPortNumber=9993
-serverAddress=chat.d1.funcom.com
-serverPortNumber=7105
-spamBotSupport=true
-
-slave1_username=Botaccount
-slave1_password=Botpassword
-slave1_characterName=raidbot1
-slave2_username=Botaccount
-slave2_password=Botpassword
-slave2_characterName=raidbot2
-```
-
-If your bot is for RK19, replace the port `7105` with `7106`. You can add as many slave-bots as you want to. Note that you do *not* need to at your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.
-
-Then start the proxy by executing the `run.bat` that comes with it.
+Configure a `.env` file the same way as described in [the Linux documentaion](#regular-linux), then start the proxy by executing the `aochatproxy-windows.exe` that you downloaded.
