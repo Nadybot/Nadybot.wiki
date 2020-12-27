@@ -35,7 +35,7 @@ The proxy already connects the worker bots to the chat servers, so that when the
 
 Download the latest `aochatproxy-*` binary from [its release-page](https://github.com/Nadybot/aochatproxy/releases/latest) and put it into an empty folder where you want the service to reside. If you are on Linux or BSD, make sure to `chmod +x` the binary.
 
-***Note:** If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.*
+> ***Note:** If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.*
 
 Create a file `.env` that looks like this:
 
@@ -55,7 +55,9 @@ WORKER4_PASSWORD=password2
 WORKER4_CHARACTERNAME=Nadybot4
 ```
 
-If your bot is for RK19, replace the port `7105` with `7106`. You can add as many worker-bots as you want to. Note that you do *not* need to add your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.
+If your bot is for RK19, replace the port `7105` with `7106`. You can add as many worker-bots as you want to.
+
+> ***Note**: you do *not* need to add your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.*
 
 Then start the proxy by executing the binary that you downloaded.
 
@@ -166,6 +168,40 @@ WantedBy=multi-user.target
 
 Download the latest `aochatproxy-windows.exe` binary from [its release-page](https://github.com/Nadybot/aochatproxy/releases/latest) and put it into an empty folder where you want the service to reside.
 
-***Note:** If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.*
+> ***Note:** If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.*
 
 Configure a `.env` file the same way as described in [the Linux documentaion](#regular-linux), then start the proxy by executing the `aochatproxy-windows.exe` that you downloaded.
+
+## Configuring the bot
+
+### Always use mass tells
+
+> ***Note:** For mass tells to work properly, you **always** have to enable `SPAM_BOT_SUPPORT` on the proxy, otherwise all outgoing messages that are not explicitely targeted to be sent via a chosen worker, will be sent via the main account and you only benefit from an increased buddylist.*
+
+The setting "When using the proxy, always send tells via the workers" is the option to use if you **always** want to spread **all** the tell-messages of the bot via the workers. Depending on your setting of `SEND_TELLS_OVER_MAIN` on the proxy, this includes the main account as well (if true), or not.
+
+The reason you would want to do this is to send out tells as fast as possible and if `SEND_TELLS_OVER_MAIN` is false, without straining the tell queue of the main bot,, so you free your send queue for important stuff.
+
+> ***Note**: the raid module already sends tells via the workers, if possible and where it makes sense, so only enable this option if you're unhappy with the current behaviour.*
+
+### Allow workers to relay messages
+
+If you run a raid bot, where naturally, a lot of messages are sent via mass tells (mass invites, raid notin reminders, etc.), you usually want to send those out via the workers (enable `SPAM_BOT_SUPPORT` on the proxy).
+
+The problem is that these messages have the workers as senders and usually, people cannot reply to them. However, there is an option `RELAY_WORKER_TELLS` in the proxy that will relay these incoming tells to the main bot, so they can be interpreted.
+
+If you want the bot to reply to these relayed tells **on the same worker on which they were received**, enable the "When using the proxy, always reply via the worker that sent the tell" option on the bot.
+
+### Don't send paged messages via different workers
+
+If you receive a message that has multiple pages and you enabled the "When using the proxy, always send tells via the workers", this leads to these messages being sent from different workers and arriving in sort of a random order. The upside is, they are sent as fast as possible, so with 20 workers, you can receive a 20 pages long tell in 1 or 2 seconds.
+
+The downside is, that the order is garbled. If you want to avoid this garbled order and not spread multi-page messages over several workers, enable the "When using the proxy, always send multi-page replies via one worker" option.
+
+If you enabled the "When using the proxy, always reply via the worker that sent the tell" option and you sent a tell to a worker, that reply will never be spread via different workers, even if it's a multi page reply.
+
+### Assign each player its own worker
+
+If you enable `RELAY_BY_ID` on the proxy, then all mass messages will be sent via a worker that is calculated by the receiver's user id, so it never changes. If you also enabled `RELAY_WORKER_TELLS`, then it's a seamless experience for the player as tells can be sent to the main bot or the worker.
+
+It doesn't scale as well as the default round-robin, but it's a great alternative if you cannot, for whatever reason, use any of the other methods and it doesn't require any support on the bot-side.
