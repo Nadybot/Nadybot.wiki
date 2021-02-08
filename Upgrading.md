@@ -41,4 +41,19 @@
 
 ## Switching from BeBot 0.6.8 or later
 
-This is currently being worked on, but nothing working as of yet.
+I wrote an export-module for BeBot that allows you to export the important data to a movable file and later import this data in Nadybot.
+
+No configuration or customization is preserved, because the bots are too different to do that.
+
+1. You have to install the matching package version from https://pkg.aobots.org/packages/BeBot-Export to your current BeBot installation.
+2. Once installed, you can run `!export fulldump` which will create a pretty complete dump of all the movable data of your BeBot at `export/fulldump.json`. Your BeBot isn't needed from now on.
+3. Install and start Nadybot, but don't add any members other than the configured Superadmin.
+4. Run `!config mod PACKAGE_MODULE enable all`, followed by `!package install EXPORT_MODULE` on Nadybot and restart the bot.
+5. Copy the `fulldump.json` from BeBot to `data/exports/fulldump.json` on Nadybot.
+6. Read the help page for the import-command and run the importe with something like
+`!import fulldump member=member leader=raid_leader_2 admin=mod superadmin=admin owner=admin` or
+`!import fulldump member=member leader=raid_leader_2 admin=raid_admin_2 superadmin=admin owner=admin`
+depending on your configuration.
+7. Restart Nadybot and configure it to your needs.
+
+This isn't widely tested, so if anything isn't working, please let me know.
