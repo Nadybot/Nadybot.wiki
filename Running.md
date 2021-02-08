@@ -45,7 +45,7 @@ You can download the latest stable version from link below. If you want the most
 
 <https://github.com/Nadybot/Nadybot/releases>
 
-You only need to get the `bundle.zip` from the archives, it contains all required libraries.
+You only need to get the `nadybot-bundle-*.zip` from the archives, it contains all required libraries.
 
 ### Cloning The Repository
 
@@ -62,6 +62,10 @@ composer dumpautoload --no-dev
 ```
 
 If you don't have composer installed, read up how to get it on <https://getcomposer.org/download>.
+
+## If your org has more than 1000 members
+
+If your org or raid bot has more than 1000 members, you will need to run [AOChatProxy](AOChatProxy.md) in order to support this many buddies. Please set this up first, before you continue with the rest of the bot.
 
 ## Running Nadybot on Linux
 
