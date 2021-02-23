@@ -188,7 +188,7 @@ Let's say you want to define that killing the beast should give 80 raid points: 
 
 This removes a pre-defined raid point definition.
 
-### `!reward change <name> <points> <log message>
+### `!reward change <name> <points> <log message>`
 
 Same as `!reward add`, but allows changing instead of creating a new one.
 
