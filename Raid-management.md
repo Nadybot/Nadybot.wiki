@@ -4,6 +4,7 @@
 - [The new ranks](#the-new-ranks)
 - [Managing the raid](#managing-the-raid)
 - [Giving and taking points](#giving-and-taking-points)
+- [Pre-defined raid rewards](#pre-defined-raid-rewards)
 - [Logging](#logging)
 - [Auctions](#auctions)
 - [Punishment by blocking](#punishment-by-blocking)
@@ -117,6 +118,12 @@ Use this to remove someone from the raid. Usually people get removed from the ra
 
 You then `!raid kick` them, `!raid reward` the raidforce and `!raid add` them once they are back.
 
+### `!raid comments`
+
+If there are any raid notes/comments about a player in the raid, this command will list them.
+
+Did player X use AoE damage on seekers? Did player Y not do a good job at calling? Comment on that with `!raid comment add <player> <note>`, so every raid leader can then see that when they run `!raid comments`.
+
 ## Giving and taking Points
 
 The loot gods giveth and the loot gods taketh. So treat your raid leaders with respect ;o)
@@ -128,6 +135,12 @@ Points are either given to the whole raidforce with `raid reward` or to individu
 If you want to reward everyone currently in the raid with raid points, use `raid reward 25` to give 25 points to all raiders.
 
 How much points each kill gives is usually decided by the people running the raid bot. 25 seems few to some and a lot to others.
+
+### `!raid reward <name>`
+
+If you created [pre-defined raid rewards](#pre-defined-raid-points), you can use them instead of the points directly.
+
+If you've created a pre-defined reward called "zod" for Pandemonium zodiacs, just use `!raid reward zod` and everyone will get the pre-defined points and log message.
 
 ### `!raid punish <points>`
 
@@ -147,7 +160,7 @@ If you cannot remember the order of the arguments: it doesn't matter if you pass
 
 This command is identical to the [`!points add`](#points-add-player-amount-reason) command, just that it removes points from someone's account instead of adding them.
 
-## `!bid refund <player>`
+### `!bid refund <player>`
 
 Last but not least, there is a separate command to refund a player the points spend on their last auction, minus a configurable [Refund Tax](#refund-tax-in-percent).
 
@@ -156,6 +169,28 @@ It only works for the last auction of a player and can be given its own access r
 ![Example refund](img/auction-reimburse-example.png)
 
 This command is known as "reimburse", "refund" or "payback" and can be used interchangeably.
+
+## Pre-defined raid rewards
+
+In order to make it easier to remember the points and also have better default log messages for raid rewards, you can also define raid rewards with names using this:
+
+### `!reward`
+
+List all pre-defined raid rewards, the points they give and the log message that's attached to them
+
+### `!reward add <name> <points> <log message>`
+
+Create a new pre-defined raid reward which can then later be used with `!raid reward <name>`
+
+Let's say you want to define that killing the beast should give 80 raid points: `!reward add beast 80 Helped killing The Beast`
+
+### `!reward rem <name>`
+
+This removes a pre-defined raid point definition.
+
+### `!reward change <name> <points> <log message>
+
+Same as `!reward add`, but allows changing instead of creating a new one.
 
 ## Logging
 
