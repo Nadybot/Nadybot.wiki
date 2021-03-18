@@ -55,7 +55,7 @@ wget https://getcomposer.org/composer-stable.phar
 Now run composer one time:
 
 ```bash
-php composer.phar install
+php composer-stable.phar install
 ```
 
 Notice how it will complain about a bunch of PHP extensions that are required for the composer modules to be installed.
@@ -79,7 +79,7 @@ In Ubuntu, these are provided by the following packages:
 sudo apt-get install -y php7.4-{sqlite3,curl,mysql,mbstring,bcmath,xml,zip}
 ```
 
-Now run `php composer.phar install` again and wait for it to finish. This time, it should finish without errors. Ignore any warnings you might see, they are not important to us.
+Now run `php composer-stable.phar install` again and wait for it to finish. This time, it should finish without errors. Ignore any warnings you might see, they are not important to us.
 
 ## Setting up the bot
 
