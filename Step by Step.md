@@ -24,6 +24,20 @@ git clone https://github.com/Nadybot/Nadybot.git
 cd Nadybot
 ```
 
+### Stable or Unstable?
+
+By default, git will checkout the `unstable` branch of Nadybot. This is where the development happens and it might, as the name suggests, not always be 100% stable. Usually, things stay in here for several weeks until they are considered stable enough to be moved over to the stable branch.
+
+If you don't want the latest and greatest features, but only stable releases, you will need to switch to the `stable` branch by running
+
+`git checkout stable`
+
+Whatever branch you choose – stable or unstable – updating to the latest version of Nadybot is now a matter of running
+
+`git pull`
+
+in this very directory, restart your bot and you're done. That simple.
+
 ## Download PHP composer and Nadybot's dependencies
 
 > ***Background***: Nadybot requires some external software to run. It doesn't ship with these dependencies by default, unless you are using a release .zip-file. Since we are running Nadybot from git, so we can easily stay up-to-date, we need ot make sure that all these external dependencies are installed. PHP uses a program called "composer" to install the required software, so we need to download this first.
