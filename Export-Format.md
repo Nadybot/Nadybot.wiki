@@ -643,7 +643,7 @@
 				"raidSecondsPerPoint": {
 					"type": ["integer", "null"],
 					"minimum":1,
-					"description": "If this is set, then raiders are automatically awarded raid points and this is the interval between receiving 1 point. If this is null, then the ticker is explicitely set off."
+					"description": "If this is set, then raiders are automatically awarded raid points and this is the interval between receiving 1 point. If this is null, then the ticker is explicitly set off."
 				}
 			}
 		},

@@ -27,7 +27,7 @@ WantedBy=multi-user.target
 
 ## Simple org bot with podman
 
-Same as above, just with Podman and no other config files requried.
+Same as above, just with Podman and no other config files required.
 
 `~/.config/systemd/user/orgbot.service`:
 ```ini

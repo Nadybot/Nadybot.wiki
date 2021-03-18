@@ -135,7 +135,7 @@ Now you will need to change the bots' configuration to connect to the AMQP serve
   $vars['amqp_vhost'] = "/my_relay";
 ```
 
-Restart the bots and check the logs if the connection is established. Now it's time to make your bots use this conection:
+Restart the bots and check the logs if the connection is established. Now it's time to make your bots use this connection:
 
 `Alice`'s configuration looks like this:
 

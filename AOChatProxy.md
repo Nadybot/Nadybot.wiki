@@ -188,13 +188,13 @@ Download the latest `aochatproxy-windows.exe` binary from [its release-page](htt
 
 > ***Note:** If you run multiple bots that need AOChatproxy, then you will also need multiple AOChatProxy installations, because they cannot share the same configuration.*
 
-Configure a `config.json` file the same way as described in [the Linux documentaion](#regular-linux), then start the proxy by executing the `aochatproxy-windows.exe` that you downloaded.
+Configure a `config.json` file the same way as described in [the Linux documentation](#regular-linux), then start the proxy by executing the `aochatproxy-windows.exe` that you downloaded.
 
 ## Configuring the bot
 
 ### Always use mass tells
 
-> ***Note:** For mass tells to work properly, you **always** have to enable `spam_bot_support` on the proxy, otherwise all outgoing messages that are not explicitely targeted to be sent via a chosen worker, will be sent via the main account and you only benefit from an increased buddylist.*
+> ***Note:** For mass tells to work properly, you **always** have to enable `spam_bot_support` on the proxy, otherwise all outgoing messages that are not explicitly targeted to be sent via a chosen worker, will be sent via the main account and you only benefit from an increased buddylist.*
 
 The setting "When using the proxy, always send tells via the workers" is the option to use if you **always** want to spread **all** the tell-messages of the bot via the workers. Depending on your setting of `send_tells_over_main` on the proxy, this includes the main account as well (if true), or not.
 

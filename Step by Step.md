@@ -44,7 +44,7 @@ in this very directory, restart your bot and you're done. That simple.
 
 ## Download PHP composer and Nadybot's dependencies
 
-> ***Background***: Nadybot requires some external software to run. It doesn't ship with these dependencies by default, unless you are using a release .zip-file. Since we are running Nadybot from git, so we can easily stay up-to-date, we need ot make sure that all these external dependencies are installed. PHP uses a program called "composer" to install the required software, so we need to download this first.
+> ***Background***: Nadybot requires some external software to run. It doesn't ship with these dependencies by default, unless you are using a release .zip-file. Since we are running Nadybot from git, so we can easily stay up-to-date, we need to make sure that all these external dependencies are installed. PHP uses a program called "composer" to install the required software, so we need to download this first.
 
 Download the latest stable composer from https://getcomposer.org/download/ which is always available under https://getcomposer.org/composer-stable.phar
 
