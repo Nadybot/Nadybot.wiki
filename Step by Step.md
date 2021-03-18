@@ -26,7 +26,7 @@ cd Nadybot
 
 ## Download PHP composer and Nadybot's dependencies
 
-Nadybot requires some external software to run. It doesn't ship with these dependencies by default, unless you are using a release .zip-file. Since we are running Nadybot from git, so we can easily stay up-to-date, we need ot make sure that all these external dependencies are installed. PHP uses a program called "composer" to install the required software, so we need to download this first.
+> ***Background***: Nadybot requires some external software to run. It doesn't ship with these dependencies by default, unless you are using a release .zip-file. Since we are running Nadybot from git, so we can easily stay up-to-date, we need ot make sure that all these external dependencies are installed. PHP uses a program called "composer" to install the required software, so we need to download this first.
 
 Download the latest stable composer from https://getcomposer.org/download/ which is always available under https://getcomposer.org/composer-stable.phar
 
@@ -34,16 +34,17 @@ Download the latest stable composer from https://getcomposer.org/download/ which
 wget https://getcomposer.org/composer-stable.phar
 ```
 
-Now run composer one time and notice how it will complain about a bunch of PHP extensions that are required for the composer modules to run.
+Now run composer one time:
 
 ```bash
 php composer.phar install
 ```
 
-PHP extensions are part of the PHP programming language that, depending on your Linux distribution, may or may not already be installed. These are different from PHP modules, which are written in PHP, because you need to install them via your package manager `apt-get` / `apt`.
+Notice how it will complain about a bunch of PHP extensions that are required for the composer modules to be installed.
 
-Among a lot of messages, you will see that you are missing 
-the following extensions:
+> ***Background***: PHP extensions are part of the PHP programming language that, depending on your Linux distribution, may or may not already be installed. These are different from PHP modules, which are written in PHP, because you need to install PHP extensions via your package manager `apt-get` / `apt`. So it  can sometimes be hard to find how Ubuntu called the package the contains a certain PHP extension.
+
+Among a lot of messages, you will see that you are missing the following PHP extensions:
 
   * ext-sqlite3
   * ext-curl
