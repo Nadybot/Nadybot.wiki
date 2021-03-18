@@ -19,10 +19,8 @@ Now that you have PHP 7.4 installed, we need the sourcecode of the bot, so you c
 1. Navigate to https://github.com/Nadybot/Nadybot
 2. Click on green "Code" button and choose "HTTPS". Check the links and copy it to your clipboard
 3.
-```bash
-git clone https://github.com/Nadybot/Nadybot.git
-cd Nadybot
-```
+       git clone https://github.com/Nadybot/Nadybot.git
+       cd Nadybot
 
 ### Stable or Unstable?
 
