@@ -30,11 +30,15 @@ By default, git will checkout the `unstable` branch of Nadybot. This is where th
 
 If you don't want the latest and greatest features, but only stable releases, you will need to switch to the `stable` branch by running
 
-`git checkout stable`
+```bash
+git checkout stable
+```
 
 Whatever branch you choose – stable or unstable – updating to the latest version of Nadybot is now a matter of running
 
-`git pull`
+```bash
+git pull
+```
 
 in this very directory, restart your bot and you're done. That simple.
 
