@@ -17,3 +17,12 @@ So Nadybot 5.0 is actually Nadybot 1.0, but I kept the BudaBot versioning, becau
 ## Reporting bugs / Requesting features
 
 Please use [Github Issues](https://github.com/Nadybot/Nadybot/issues) for any bug reports or feature requests you might have. If you are unsure, feel free to contact me in the game, but since I actively play, chances are, you don't know on which character I currently am.
+
+## How to install and run
+
+Depending on your background, I have written several guides:
+
+* [Beginners Step-by-step guide](Step%20by%20Step.md) - including a video walkthrough
+  For Ubuntu 18.04 and 20.04
+* [Advanced guide](Running.md)
+* [Expert example configurations](Linux%20Example%20Setups.md)

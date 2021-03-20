@@ -1,6 +1,10 @@
-# Ubuntu 18.04 - Bionic Beaver
+# Ubuntu 18.04 + 20.04
 
-## Install PHP 7.4
+## Video
+
+Open [Soju's Youtube video](https://youtu.be/e6T4Mjfr1ew) for a video explanation based on this guide.
+
+## Install PHP 7.4 (for Ubuntu 18.04)
 
 Ubuntu 18.04 ships with PHP 7.2 by default. Nadybot needs PHP 7.4 or later, so we need to add a PPA that provides us with PHP 7.4:
 
@@ -12,15 +16,21 @@ sudo apt-get update
 sudo apt -y install php7.4
 ```
 
+## Install PHP 7.4 (for Ubuntu 20.04)
+
+```bash
+sudo apt-get update
+sudo apt -y install php7.4
+```
+
 ## Checkout the sourcecode
 
 Now that you have PHP 7.4 installed, we need the sourcecode of the bot, so you can actually run it.
 
-1. Navigate to https://github.com/Nadybot/Nadybot
-2. Click on green "Code" button and choose "HTTPS". Check the links and copy it to your clipboard
-3.
-       git clone https://github.com/Nadybot/Nadybot.git
-       cd Nadybot
+```bash
+git clone https://github.com/Nadybot/Nadybot.git
+cd Nadybot
+```
 
 ### Stable or Unstable?
 
@@ -44,7 +54,7 @@ in this very directory, restart your bot and you're done. That simple.
 
 > ***Background***: Nadybot requires some external software to run. It doesn't ship with these dependencies by default, unless you are using a release .zip-file. Since we are running Nadybot from git, so we can easily stay up-to-date, we need to make sure that all these external dependencies are installed. PHP uses a program called "composer" to install the required software, so we need to download this first.
 
-Download the latest stable composer from https://getcomposer.org/download/ which is always available under https://getcomposer.org/composer-stable.phar
+Download the latest stable composer from [https://getcomposer.org/download/](https://getcomposer.org/download/) which is always available under [https://getcomposer.org/composer-stable.phar](https://getcomposer.org/composer-stable.phar)
 
 ```bash
 wget https://getcomposer.org/composer-stable.phar
@@ -62,14 +72,14 @@ Notice how it will complain about a bunch of PHP extensions that are required fo
 
 Among a lot of messages, you will see that you are missing the following PHP extensions:
 
-  * ext-sqlite3
-  * ext-curl
-  * ext-pdo_sqlite
-  * ext-pdo_mysql
-  * ext-mbstring
-  * ext-bcmath
-  * ext-simplexml
-  * ext-dom
+* ext-sqlite3
+* ext-curl
+* ext-pdo_sqlite
+* ext-pdo_mysql
+* ext-mbstring
+* ext-bcmath
+* ext-simplexml
+* ext-dom
 
 In Ubuntu, these are provided by the following packages:
 
@@ -95,12 +105,12 @@ Once entered, the bot will automatically restart and finish setting up.
 
 Once it's done, you should see a line looking like this:
 
-```
+```text
 2021-03-18 15:20:05.188 INFO  >>> You can now configure this bot at http://127.0.0.1:8080/
 2021-03-18 15:20:05.188 INFO  >>> Login with username "Nady" and password "fa81f5a8477ebc095af84a91"
 ```
 
-Now, open your browser at http://127.0.0.1:8080/ and login with the name and password shown, of course without the quotes.
+Now, open your browser at [http://127.0.0.1:8080/](http://127.0.0.1:8080/) and login with the name and password shown, of course without the quotes.
 
 This will take you to NadyUI, the web-frontend of the bot, which will make it much, much easier to configure and finish setting up your bot.
 

@@ -7,6 +7,7 @@ I want to give you some example setups for copy, paste and change on this page. 
 This is a simple orgbot for an org with less than 1000 org members, using an SQLite database. This one is run as user `orgbot`:
 
 `~/.config/systemd/user/orgbot.service`:
+
 ```ini
 [Unit]
 Description=Orgbot
@@ -30,6 +31,7 @@ WantedBy=multi-user.target
 Same as above, just with Podman and no other config files required.
 
 `~/.config/systemd/user/orgbot.service`:
+
 ```ini
 [Unit]
 Description=Orgbot
@@ -65,6 +67,7 @@ WantedBy=multi-user.target
 ```
 
 `/home/orgbot/.config/orgbot/bot`:
+
 ```ini
 CONFIG_LOGIN=Account
 CONFIG_PASSWORD=p4ssw0rd
@@ -82,6 +85,7 @@ CONFIG_DB_NAME=nadybot.db
 All services are running as the user `raidbot`. Port 8080 is exposed to `127.0.0.1:8080`, so if you want to be able to access the web interface, you will also need something like an Nginx reverse proxy in front of that.
 
 `/home/raidbot/.config/systemd/user/bot.service`:
+
 ```ini
 [Unit]
 Description=Raidbot bot wrapper
@@ -106,6 +110,7 @@ WantedBy=multi-user.target
 ```
 
 `/home/raidbot/.config/systemd/user/mariadb.service`:
+
 ```ini
 [Unit]
 Description=MariaDB Server
@@ -133,6 +138,7 @@ WantedBy=multi-user.target
 ```
 
 `/home/raidbot/.config/systemd/user/aochatproxy.service`:
+
 ```ini
 [Unit]
 Description=AOChatProxy
@@ -160,6 +166,7 @@ WantedBy=multi-user.target
 ```
 
 `/home/raidbot/.config/systemd/user/raidbot.service`:
+
 ```ini
 [Unit]
 Description=Raidbot Bot
@@ -199,11 +206,13 @@ WantedBy=multi-user.target
 ```
 
 `/home/raidbot/.config/raidbot/mariadb`:
+
 ```ini
 MYSQL_ROOT_PASSWORD=123456
 ```
 
 `/home/raidbot/.config/raidbot/aochatproxy`:
+
 ```ini
 AO_USERNAME=Nadyraid
 AO_PASSWORD=supers3cr3t
@@ -214,6 +223,7 @@ AO_CHARNAME_4=Nadyraid4
 ```
 
 `/home/raidbot/.config/raidbot/bot`:
+
 ```ini
 CONFIG_LOGIN=Nadyraid
 CONFIG_PASSWORD=supers3cr3t

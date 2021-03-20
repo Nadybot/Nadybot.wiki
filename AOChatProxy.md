@@ -75,7 +75,7 @@ Create a file `config.json` that looks like this:
 
 If your bot is for RK19, replace the port `7105` with `7106`. You can add as many worker-bots as you want to.
 
-> ***Note**: you do *not* need to add your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.*
+> ***Note**: you don't need to add your main bot's credentials in here as they will be configured in Nadybot, not in the AOChatProxy.*
 
 Then start the proxy by executing the binary that you downloaded.
 
@@ -148,10 +148,12 @@ WantedBy=multi-user.target
 ```
 
 you then also need to enable to use the proxy on the config of the bot itself. With my docker image, you just have to update the config with
+
 ```ini
 CONFIG_USE_PROXY=1
 CONFIG_PROXY_SERVER=aocb
 ```
+
 and link the aochatproxy container to your bot's:
 
 ```ini

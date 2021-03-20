@@ -45,7 +45,7 @@ I wrote an export-module for BeBot that allows you to export the important data 
 
 No configuration or customization is preserved, because the bots are too different to do that.
 
-1. You have to install the matching package version from https://pkg.aobots.org/packages/BeBot-Export to your current BeBot installation.
+1. You have to install the matching package version from [https://pkg.aobots.org/packages/BeBot-Export](https://pkg.aobots.org/packages/BeBot-Export) to your current BeBot installation.
 2. Once installed, you can run `!export fulldump` which will create a pretty complete dump of all the movable data of your BeBot at `export/fulldump.json`. Your BeBot isn't needed from now on.
 3. Install and start Nadybot, but don't add any members other than the configured Superadmin.
 4. Run `!config mod PACKAGE_MODULE enable all`, followed by `!package install EXPORT_MODULE` on Nadybot and restart the bot.
