@@ -22,7 +22,7 @@ Please use [Github Issues](https://github.com/Nadybot/Nadybot/issues) for any bu
 
 Depending on your background, I have written several guides:
 
-* [Beginners Step-by-step guide](Step%20by%20Step.md) - including a video walkthrough
+* [Beginners Step-by-step guide](Step%20by%20Step) - including a video walkthrough
   For Ubuntu 18.04 and 20.04
-* [Advanced guide](Running.md)
-* [Expert example configurations](Linux%20Example%20Setups.md)
+* [Advanced guide](Running)
+* [Expert example configurations](Linux%20Example%20Setups)
