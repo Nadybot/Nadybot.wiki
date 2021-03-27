@@ -89,11 +89,11 @@ Usually, you want to make a bot for Rubi-Ka and not test or 2019, so that's pres
 
 ## Modules
 
-I you are new to the bot, select "All", which is why it's the default. Remember: you can always change these settings later.
+If you are new to the bot, select "All", which is why it's the default. You can always change these any of these settings later by re-running `nadybot`.
 
 ![nadybot config tool](img/nadybot-config-3.png)
 
-# Running
+# Starting the bot
 
 Once configuration is done, the bot service can be started with
 
