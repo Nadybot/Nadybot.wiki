@@ -4,7 +4,7 @@ This wiki aims to walk you through several different steps of setting up certain
 
 ## Name and version
 
-Nadybot is not a complete new bot. It is derived from BudaBot 4.0, which was written by Tyrence who has (as of now) stopped playing and coding for BudaBot.
+Nadybot is not a completely new bot. It is derived from BudaBot 4.0, which was written by Tyrence who has (as of now) stopped playing and coding for BudaBot.
 
 I took over development unofficially and released BudaBot 4.1 and finally 4.2 in my own GitHub space, when I decided it was time to rename the whole project, because the real BudaBot was still officially owned by Tyrence.
 
@@ -18,11 +18,31 @@ So Nadybot 5.0 is actually Nadybot 1.0, but I kept the BudaBot versioning, becau
 
 Please use [Github Issues](https://github.com/Nadybot/Nadybot/issues) for any bug reports or feature requests you might have. If you are unsure, feel free to contact me in the game, but since I actively play, chances are, you don't know on which character I currently am.
 
-## How to install and run
+## Installing from Linux packages
 
-Depending on your background, I have written several guides:
+Nadybot provides RPM and DEB packages for Ubuntu, CentOS and Fedora. Unless you want to run the bot from source, or use an unsupported Linux distribution, this is the preferred way to install and update the bot.
+
+[Read how to install and configure Nadybot with packages](Packages).
+
+## Installing from source
+
+If you cannot or don't want to use the provided packages, you can always use the source distribution.
+
+Depending on your background, I have written several guides how to install the bot from soure:
 
 * [Beginners Step-by-step guide](Step%20by%20Step) - including a video walkthrough
   For Ubuntu 18.04 and 20.04
 * [Advanced guide](Running)
 * [Expert example configurations](Linux%20Example%20Setups)
+
+## Guides
+
+I am trying to write some Wiki guides about certain features of the bot, but it's nowhere near complete by now:
+
+* [Upgrading from BudaBot](Upgrading)
+* [Switching from BeBot](Upgrading#switching-from-bebot-068-or-later)
+* [Howto setup relaying between bots?](Relaying)
+* [Nadybot and Discord](Discord)
+* [Nadybot as a raidbot](Raid-management)
+* [Setting up AOCharProxy](AOChatProxy)
+* [What is NadyUI?](NadyUI)
