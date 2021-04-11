@@ -1,10 +1,10 @@
 # NadyUI (Web-frontend for Nadybot)
 
-Nadybot 5 comes with a new internal feature that allows it to provide a webserver and expose an API. NadyUI is the official web-frontend for NadyUI leveraging exactly these features to provide an online dashboard, member list and full, easy configuration access.
+Nadybot 5 comes with a new internal feature that allows it to provide a webserver and expose an API. NadyUI is the official web-frontend for NadyUI leveraging exactly these features to provide an online dashboard, chat interaction, member list and full, easy configuration access.
 
 ## Installation
 
-Nadybot ships with the latest stable version of NadyUI by default and will be automatically enabled on initial setup. If for some reason it is disabled, read below.
+**Nadybot ships with the latest stable version of NadyUI by default and will be automatically enabled on initial setup. If for some reason it is disabled, read below.**
 
 Installation of NadyUI is fairly straightforward depending on your setup. Type the following commands either in tells to the bot or use the interactive console upon startup.
 
@@ -29,13 +29,9 @@ When running locally, the URL for NadyUI will be http://localhost:8080, otherwis
 
 Assuming you got all that figured, you can now access NadyUI by opening the URL in your browser. It will ask you for a username and password, which you will have to acquire every time you access it. You can get these credentials by running `!webauth` and entering your AO name and the password you received.
 
-## Enabling SSL
-
-todo
-
 ## Using NadyUI
 
-When you open NadyUI, you will see three tabs to the left: Home (the default), Users and Settings.
+When you open NadyUI, you will see three tabs to the left: Home (the default), Users, Settings, Console and Chat.
 
 ### Home
 
@@ -60,3 +56,15 @@ It includes time pickers, color pickers, numbers, text, options to choose from a
 ![NadyUI Settings 1](img/nadyui-settings-1.png)
 
 ![NadyUI Settings 2](img/nadyui-settings-2.png)
+
+### Console
+
+The console section allows you to execute commands for the bot without logging in to AO and viewing the results as if it were in-game.
+
+![NadyUI Console 1](img/nadyui-console-1.png)
+
+![NadyUI Console 2](img/nadyui-console-2.png)
+
+### Chat
+
+The chat section is pretty much the same as the console section in terms of look and feel, but it allows you to view org and private channel messages in real time and also send messages there.
