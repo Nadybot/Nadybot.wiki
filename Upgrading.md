@@ -1,5 +1,30 @@
 # Upgrading/Changing to Nadybot
 
+## Upgrade from an older Nadybot release
+
+### Using release bundles
+
+1. Extract the new `nadybot-bundle-X.X.X.zip` into a new directory.
+   Make sure you **don't extract it over your old release** - sometimes
+   we have to delete files.
+2. Copy your configuration from the `conf` directory of your old installation
+   to your new installation.
+3. (optional) If you are running an SQLite database, copy it from the
+   `data` directory of your old installation to your new installation.
+4. Run the bot from the new installation directory
+5. Delete old installation if all runs well
+
+### Using RPM or DEB packages
+
+1. Just use your regular package manager to upgrade the installation
+
+### Using git
+
+1. `git fetch`
+2. Either
+   1. `git checkout 5.1.2` to switch to the 5.1.2 release
+   2. or `git pull` to update if you are on stable or unstable branch
+
 ## Upgrade from Budabot 4.0, 4.1 or 4.2
 
 1. Backup your database. Always do this. Don't assume things always work.
