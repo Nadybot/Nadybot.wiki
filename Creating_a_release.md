@@ -15,4 +15,7 @@
    2. `cd transfer`
    3. `dput ppa:nadybot/release`
 9.  Wait for the releases to finish and copy the Ubuntu version over
+   1. Check [Launchpad](https://launchpad.net/~nadybot/+archive/ubuntu/release/+packages)
+   2. Check [copr](https://copr.fedorainfracloud.org/coprs/nadybot/Nadybot/builds/)
+   3. [Copy versions](https://launchpad.net/~nadybot/+archive/ubuntu/release/+copy-packages)
 10.  Announce new release on Discord, optionally on Reddit/AO forums
