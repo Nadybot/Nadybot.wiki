@@ -19,9 +19,9 @@ sudo apt-get update
 sudo apt -y install nadybot
 ```
 
-## Ubuntu 20.04
+## Ubuntu 20.04 or newer
 
-Unbuntu 20.04 comes with the correct PHP version packaged, so all we need to do is enable the PPA and install Nadybot:
+Unbuntu 20.04 and newer come with the correct PHP version packaged, so all we need to do is enable the PPA and install Nadybot:
 
 ```bash
 sudo apt -y install software-properties-common

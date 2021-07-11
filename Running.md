@@ -26,11 +26,12 @@ Nadybot requires PHP version 7.4 or newer. It has been tested to work on 7.4 and
 
 ### Database
 
-Nadybot is compatible with SQLite 3. Version 3.23.0 or higher should be used if possible.
+Nadybot has been tested to run on the following databases:
 
-Nadybot is compatible with MySQL 5.5, 5.6, 5.7 and 8.0.
-
-Nadybot is also compatible with MariaDB 10.1, 10.2, 10.3, 10.4 and 10.5.
+* SQLite 3. Version 3.23.0 or higher should be used if possible.
+* PostgreSQL 9 or later
+* MySQL 5.5, 5.6, 5.7 and 8.0.
+* MariaDB 10.1, 10.2, 10.3, 10.4 and 10.5.
 
 ## Obtaining the code
 
