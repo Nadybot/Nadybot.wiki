@@ -24,6 +24,7 @@
 2. Either
    1. `git checkout 5.1.2` to switch to the 5.1.2 release
    2. or `git pull` to update if you are on stable or unstable branch
+3. `composer install`
 
 ## Upgrade from Budabot 4.0, 4.1 or 4.2
 
