@@ -28,7 +28,7 @@ Nadybot requires PHP version 7.4 or newer. It has been tested to work on 7.4 and
 
 Nadybot has been tested to run on the following databases:
 
-* SQLite 3. Version 3.23.0 or higher should be used if possible.
+* SQLite 3. Version 3.24.0 or higher is required from version 5.1.0 and later
 * PostgreSQL 9 or later
 * MySQL 5.5, 5.6, 5.7 and 8.0.
 * MariaDB 10.1, 10.2, 10.3, 10.4 and 10.5.
