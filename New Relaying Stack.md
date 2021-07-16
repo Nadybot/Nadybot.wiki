@@ -302,3 +302,9 @@ Event routes can be created via the command line like this:
      ```
 
 So it generally is: `<modifier-name>:<parameter>=<value>[,<parameter>=<value>]`
+
+## Open issues
+
+- Events do not have a source. Without a source, we cannot route them, unless we come up with a dummy source like "events"
+- Since events don't have a source, we cannot route them. So we cannot route a "login" event from aoorg to aopriv to make it show who logged in in the aopriv channel. This means, the only way to "show" logon events is to have a handler in all sources that can be switched on and off
+- Currently, showing the logon/off messages is handled by "relay"ing the message from the org channel to the prov channel. If we continue that, we will also relay the logon/off information to the relay, even if we also relay the  logon/off event. We need a way to couple these events to the messages, so the relay can choose not to display a relayed logon-message if it wants to handle displaying the logon message from the event by itself.
