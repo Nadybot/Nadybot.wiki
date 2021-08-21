@@ -83,3 +83,17 @@ depending on your configuration.
 7. Restart Nadybot and configure it to your needs.
 
 This isn't widely tested, so if anything isn't working, please let me know.
+
+## Switching from release bundles to git
+
+Use this if you currently use one of the Nadybot release bundles (zip files), but would like the benefit of easy upgrades via `git pull`.
+
+This assumes you are currently using Nadybot 5.1.2 from a release bundle, so if you are actually using a different version, change the version in step 5 accordingly. It will upgrade you to the stable branch, so all further upgrading will just be running `git pull` with the occasional `composer install` if modules are missing.
+
+1. Change into your Nadybot directory
+2. `git init --initial-branch unstable`
+3. `git remote add origin https://github.com/Nadybot/Nadybot.git`
+4. `git fetch`
+5. `git reset 5.1.2 --hard`
+6. `git branch --set-upstream-to=origin/unstable unstable`
+7. `git checkout stable`
