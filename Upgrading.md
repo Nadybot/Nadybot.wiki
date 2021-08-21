@@ -11,8 +11,10 @@
    to your new installation.
 3. (optional) If you are running an SQLite database, copy it from the
    `data` directory of your old installation to your new installation.
-4. Run the bot from the new installation directory
-5. Delete old installation if all runs well
+4. (optional) If you are running the bot on Windows, copy the `php` directory
+   of your old installation to your new installation.
+5. Run the bot from the new installation directory
+6. Delete old installation if all runs well
 
 ### Using RPM or DEB packages
 
