@@ -178,4 +178,4 @@ the message would become `Nady: You okay over there?`.
 
 By default, we don't render system-messages, relay-hops or the tradebot hop. If we rendered the system-hop, then city waves would be rendered like `[city-wave] Wave counter started by Nady`, because the source is `system(city-wave)`.
 
-Most people will never need to touch the hop rendering lest for the display of maybe Discord channel names.
+Most people will never need to touch the hop rendering, except for the display of maybe Discord channel names.

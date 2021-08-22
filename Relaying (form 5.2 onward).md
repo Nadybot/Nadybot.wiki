@@ -1,6 +1,6 @@
 # Relays between orgs
 
-***Note: Before reading this, please make sure that you've read about [Routing](Routing.md). Otherwise, you won't be able to exchange messages!***
+***Note: Before reading this, please make sure that you've read about [Routing](Routing). Otherwise, you won't be able to exchange messages!***
 
 In order to relay messages between orgs, you will need 1 bot in each org configured in the same way.
 
