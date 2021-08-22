@@ -28,7 +28,7 @@ Nadybot provides RPM and DEB packages for Ubuntu, CentOS and Fedora. Unless you 
 
 If you cannot or don't want to use the provided packages, you can always use the source distribution.
 
-Depending on your background, I have written several guides how to install the bot from soure:
+Depending on your background, I have written several guides how to install the bot from source:
 
 * [Beginners Step-by-step guide](Step%20by%20Step) - including a video walkthrough
   For Ubuntu 18.04 and 20.04
