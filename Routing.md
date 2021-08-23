@@ -4,9 +4,9 @@
 
 Since version 5.2.0, Nadybot generates messages in **Event Emitters** and processes them in **Event Receivers**.
 
-Simply speaking, messages are passed from emitters to receivers. From which emitters to which receivers is fully customizable.
+Simply speaking, messages are passed from emitters to receivers. From which emitters to which receivers, is fully customizable.
 
-Defining from where messages are being routed to where is called **Routing** and you do this by setting up a **Route**.
+Defining from where messages are being routed to where is called **Routing**, and you do this by setting up a **Route**.
 
 A **Route** has exactly one **Source** and one **Destination** and 0 or more **Event Modifiers**. You can have any number of **Routes**.
 
@@ -28,13 +28,13 @@ or in list view with `!route list`
 ![!route list](img/route-list.png)
 
 The arrows indicate the direction of a route.
-Note that there is no Source or Destination witrh any wildcard operator (`*`). We would be able to route from `system(*)`, but internally, that's handled the same as just saying `system`.
+Note that there is no Source or Destination with any wildcard operator (`*`). We would be able to route from `system(*)`, but internally, that's handled the same as just saying `system`.
 
 None of the routes has any modifiers defined.
 
 ## Listing sources and destinations
 
-To see all types and names you can use as a route source, use `!route list src`.
+To see all types and names you can use as a routing source, use `!route list src`.
 
 To see all types and names you can use as a route destination, use `!route list dst`.
 
@@ -47,29 +47,29 @@ The syntax for adding a route is
 
 The Source can be either `type(name)` or just `type`, e.g. `system` or `system(gsp)`. Not giving a name is the same as the name being `*`. So `system` is the same as `system(*)`. Both mean: any system event.
 
-The destination of a route an never contain any wildcard (with the exception of just giving `aoorg`, because there can only be one org channel and `aopriv`, which defaults to your own bot's channel). So you cannot setup a `!route add aoorg <-> aotell(*)`. To which person should messages from `aoorg` be routed?
+The destination of a route can never contain any wildcard (except for just giving `aoorg`, because there can only be one org channel and `aopriv`, which defaults to your own bot's channel). So you cannot set up a `!route add aoorg <-> aotell(*)`. To which character should a message from `aoorg` be routed?
 
 With routes, setting up a relay between Your org and your private channel is as easy as `!route add aoorg <-> aopriv`. But that would relay **all** messages and events, so you would see people coming online and all messages. There would be no way *not* to route a message.
 If we want more control, we need route modifiers.
 
 ## Route modifiers
 
-Every time you setup a route, you can add any number of route modifiers. Route modifiers are building blocks that modify your event/message being routed, as the name implies. But they can also drop messages.
+Every time you set up a route, you can add any number of route modifiers. Route modifiers are building blocks that modify your event/message being routed, as the name implies. But they can also drop messages.
 
 To see a list of all available route modifiers with a description of what they do and which  parameters they take, use `!route list mods`.
 
-Modifiers have the form `name(param1=value1, param2=value2)`. Even if you don't pass any parameters to your modifier, you need add the brackets. So `if-not-command` is not a valid modifier, but `if-not-command()` is.
+Modifiers have the form `name(param1=value1, param2=value2)`. Even if you don't pass any parameters to your modifier, you need to add the brackets. `if-not-command` is not a valid modifier, but `if-not-command()` is.
 
 Usually, the bot is very good at parsing your values, but if they contain non-alphanumeric characters, you need to put them into two quotation marks: `if-has-prefix(prefix="-")`
 
-Make sure to read the instructions carefully. Why does `if-has-prefix(prefix="-")` route messages from the relay to our org/private channel, even though they usually don't come with a `-` prefix? Because by default, this modifier doesn't filter out messages coming from a relay, only the other way around. If you want to change this behaviour, use `if-has-prefix(prefix="-", for-relays=true)`. But I have yet to see a relay not removing the prefix when relaying the message.
-Speaking of which… use `if-has-prefix(prefix="-", for-relays=true, trim=false)` if you don't want to remove the dash. Read the documentation carefully, it's the only source of truth.
+Make sure to read the instructions carefully. Why does `if-has-prefix(prefix="-")` route messages from the relay to our org/private channel, even though they usually don't come with a `-` prefix? Because by default, this modifier doesn't filter out messages coming from a relay, only the other way around. If you want to change this behavior, use `if-has-prefix(prefix="-", for-relays=true)`. But I have yet to see a relay not removing the prefix when relaying the message.
+Speaking of which, use `if-has-prefix(prefix="-", for-relays=true, trim=false)` if you don't want to remove the dash. Read the documentation carefully, it's the only source of truth.
 
 ## Use-case scenarios
 
 ### Org and Guest chat relay
 
-If we want to unconditionally display all messages from out guest chat in our private chat and vice versa:
+If we want to unconditionally display all messages from our guest chat in our private chat and vice versa:
 
 * `!route add aoorg <-> aopriv`
 
@@ -89,7 +89,7 @@ Route all Tradebot messages into your org chat:
 
 * `!route add tradebot -> aoorg`
 
-Send all Tradebot messages that contain the word "machi" (case insensitive) to Nady:
+Send all Tradebot messages that contain the word "machi" (case-insensitive) to Nady:
 
 * `!route add tradebot -> aotell(Nady) if-matches(text=machi)`
 
@@ -100,13 +100,13 @@ Send all Tradebot messages to our discord channel "Market", but remove the popup
 ### Relaying to 2 alliances
 
 Our bot is in 2 different alliances. One of them (pegasus) is a mix of all kind of bots and uses the old agcr protocol. The other one (hercules) uses Nadybots only.
-I am assuming that the 2 relays have already been setup with `!relay add pegasus…`
+I am assuming that the 2 relays have already been set up with `!relay add pegasus…`
 
 First, we want to communicate with Pegasus by using a dash (`-`) prefix. We want to relay their messages into our org chat only. We don't want to send "XXX came online" messages to them, because that would be annoying in an alliance like this. Since we require a prefix, commands and their answer won't be routed over:
 
 * `!route add relay(pegasus) <-> aoorg if-has-prefix(prefix="-") remove-online-messages()`
 
-Then we want to communicate with Hercules with an asterisk (`*`) prefix. It's a small alliance and we want to share online lists (which we can, because we are using the nadynative protocol) and online messages.This relay should also be routed to the org channel, but in addition to the guest channel and vice verse:
+Then we want to communicate with Hercules with an asterisk (`*`) prefix. It's a small alliance, and we want to share online lists (which we can, because we are using the nadynative protocol) and online messages. This relay should also be routed to the org channel, but in addition to the guest channel and vice verse:
 
 * `!route add relay(hercules) <-> aoorg if-has-prefix(prefix="*")`
 * `!route add relay(hercules) <-> aopriv if-has-prefix(prefix="*")`
@@ -138,13 +138,13 @@ The message text's color is determined by a message's first passed hop (meaning:
 
 * `[NBT] [Guest] Nady: You guys okay over there?`
 
-We see that 2 hops have been rendered: `[NBT]` and `[Guest]`. The first hop that was passed is `[Guest]`, because the message was created there, then it was handed over to the relay, which then added the org as another hop and then also (an invisible) hop of type `relay` which we know exists, because we routeto and from it.
+We see that 2 hops have been rendered: `[NBT]` and `[Guest]`. The first hop that was passed is `[Guest]`, because the message was created there, then it was handed over to the relay, which then added the org as another hop and then also (an invisible) hop of type `relay` which we know exists, because we route to and from it.
 
 To set the color of messages sent **from** a private channel, use
 
 * `!route color text pick aopriv`
 
-This will also set the color of our own private channel 's messages if it's relayed into our org channel, unless it's overwritten with a more specific hop like `aopriv(Mybotname)`
+This will also set the color of our own private channel's messages if it's relayed into our org channel, unless it's overwritten with a more specific hop like `aopriv(Mybotname)`
 
 ### Tag color
 
@@ -166,7 +166,7 @@ For each hop, you can decide whether you want to render (display it) or not and 
 
 Let's say, we have a discord routing active to a channel called `Relay` on discord.
 
-By default, discord channels (`discordpriv`) are rendered and this one would be displayed as `[#Relay] Nady: You okay over there?`. If instead, we wanted to display this as `[Discord] Nady: You okay over there?`, we'd have to change the hop's display format like so:
+By default, discord channels (`discordpriv`) are rendered, and this one would be displayed as `[#Relay] Nady: You okay over there?`. If, instead, we wanted to display this as `[Discord] Nady: You okay over there?`, we'd have to change the hop's display format like so:
 
 * `!route format display discordpriv Discord`
 
@@ -177,13 +177,13 @@ If instead, we wanted to prefix the channel name with a `D:`, we could do
 The `%s` will then be replaced with the label of the hop, or - if not set - with the name of the hop.
 This would now look like `[D:Relay] Nady: You okay over there?`
 
-If we also disable the rendering with
+Let's disable the rendering with
 
 * `!route format render discordpriv false`
 
-the message would become `Nady: You okay over there?`.
+The message would now become `Nady: You okay over there?`.
 
-By default, we don't render system-messages, relay-hops or the tradebot hop. If we rendered the system-hop, then city waves would be rendered like `[city-wave] Wave counter started by Nady`, because the source is `system(city-wave)` and the default display formatis simply `%s`, which means: the hop's label or name.
+By default, we don't render system-messages, relay-hops or the tradebot hop. If we rendered the system-hop, then city waves would be rendered like `[city-wave] Wave counter started by Nady`, because the source is `system(city-wave)` and the default display format is simply `%s`, which means: the hop's label or name.
 
 Most people will never need to touch the hop rendering, except for the display of maybe Discord channel names.
 
