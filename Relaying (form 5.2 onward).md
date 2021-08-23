@@ -6,6 +6,21 @@ In order to relay messages between orgs, you will need 1 bot in each org configu
 
 Starting with Nadybot 5.2.0, there are tons of ways to relay messages between orgs. You're usually only limited by what other bots support.
 
+## Quickrelay
+
+For everyone who doesn't want to bother how things work under the hood, I created the `!quickrelay` command. It takes one parameter, the type of relay, and it will spit out the commands to setup the relay and the routing.
+
+Currently supported are
+
+* `!quickrelay old`<br/>
+  Using a private channel for the bot-communication and the old Nadybot protocol
+* `!quickrelay alliance`<br/>
+  Using a private channel for the bot-communication and the `agcr` protocol that was provided by the `ALLIANCE_RELAY_MODULE`.
+* `!quickrelay nady`<br/>
+  Using the public websocket server to relay between any number of Nadybots with shared online lists
+
+Even if you want to setup a more sophsticated relay and/or routing, `!quickrelay` will only print the commands to execute, so you're free to change them or just use them as a reference.
+
 ## The relay stack
 
 A minimum relay consists of
@@ -13,9 +28,38 @@ A minimum relay consists of
 1. a **relay transport** and
 2. a **relay protocol**.
 
+These are also called layers, building blocks of a stack.
+
 To create such a relay, you use `!relay add <name> <transport> <protocol>`. Nadybot allows you to have any number of relays active simultaneously. Your org can be member in multiple alliances or just use different relays depending on tnhe capabilities of the other bots.
 
-Relays also allow any number of extra layers between the transport and the protocol, for example encryption. Some setups even require such extra-layers, but this will be explained later.
+Relays also allow any number of extra layers between the transport and the protocol, for example encryption. Some setups even require such extra layers, but this will be explained later.
+
+### Message passing
+
+Every layer of your relay stack has 2 functions: for sending and for receiving, which can also be read as encoding and decoding.
+
+If you send a message to a relay it will traverse the relay stack from the bottom to the top: it will be processed by the relay protocol first, which encodes it into its protol, then it will pass the extra layers from bottom to top and be encoded by all of them until it finally hits the transport layer which will then encode it by sending it off.
+
+Receiving a message works the other way around: your transport layer receives a package. It decodes it into a string and passes it downwards thrugh all layers, asking them to decode the data until it hits the protocol layer, which decodes the data into the actual event or message and passes it to the message hub for routing.
+
+### Syntax
+
+Much like [Routing modifiers](Routing#route-modifiers), the layers that make up the whole relay stack have the format
+
+* `layername(param1=value1, param2=value2)`
+
+You can have any number of parameters, and you must separate the parameters with a comma from each other. Even if you don't pass parameters to a layer, you still have to add brackets to the layername like so: `layername()`
+
+The values are typed:
+
+* `int`<br/>
+  A number. You are only allowed to use digits, with or without a sign.
+* `bool`<br/>
+  Allowed values are `true` and `false`
+* `string`<br/>
+  Anything is allowed, but if your string contains a non-alphanumeric char, you have to enclose it in quotation marks like `"high-octane"`. If you need to put a quotation mark into your string, you have to escape it with a backslash like so: `"8Gsk[l\"E1_"` and if you want to put a backslash in the string, you have to escape that one as well like so: `"This\\That"`. This allows the use of any character in a string, which is especially useful for passwords.
+* `string[]`<br/>
+  Internally known as an array of strings, it just means that you can pass the same parameter multiple times like so: `highway(room=RoomA, room=RoomB)`.
 
 ### The relay transport
 
@@ -39,13 +83,16 @@ The classic relay-protocol that Nadybot talked up until 5.2.0 was called `grcv2`
 
 The relay protocol *limits what can be relayed* between your bots. If a protocol doesn't support sharing of online lists, then we cannot do it.
 
-### The relay layers
+### Other relay layers
 
-A relay layer is a layer between the transport and the protocol. It can alter the protocol's data by wrapping it into a different structure, like encrypting it or chunking it into smaller bits, but it can also be a protocol of its own that is needed for things like websockets.
+There can also be layers between the transport and the protocol. They can alter the protocol's data by wrapping it into a different structure, like encrypting it or chunking it into smaller bits, but they can also be a protocol of its own that is needed for things like websockets.
 
-You can stack **any** number of relay layers on top of each other where it makes sense (yes, you can encrypt 10x if you feel like it), but you have to make sure that every bot on the relay does the same. If bot (A) encrypts its data with a different password than bot (B), or if bot (B) encrypts the data 3x and bot (A) only 1x, then they won't be able to talk to each other.
+You can stack **any** number of relay layers on top of each other where it makes sense (yes, you can encrypt 10x if you feel like it), but you have to make sure that every bot on the relay uses the same.
+If bot (A) encrypts its data with a different password than bot (B), or if bot (B) encrypts the data 3x and bot (A) only 1x, then they won't be able to talk to each other.
 
-To get a list of all supported relay layers, use `!relay list layers`
+To get a list of all supported relay layers, use
+
+* `!relay list layers`
 
 The relay layers don't limit anything, but you should read their documentation carefully to understand what they do and if you need them.
 
@@ -93,14 +140,14 @@ Let's analyze the stack.
 
 Even though you can use the nadynative protocol  with any transport, I actually recommend using AMQP or Websockets. The reason is that they are more robust and aren't limited by Funcom rate-limits. Even though private-channels aren't rate-limiter per se, large messages take longer to deliver. In general, running `!config` or `!help` will make this limitation very obvious.
 
-* `websocket(server="wss://ws.nadybot.org")`
-  We use a public websocket service that I provider for everyone. Data is SSL encrypted and it has a proper SSL certificate. This Websocket server speaks a protocol called "highway".
+* `websocket(server="wss://ws.nadybot.org")`<br/>
+  We use a public websocket service that I provider for everyone. Data is SSL encrypted and it has a proper SSL certificate. This Websocket server speaks a protocol called "highway".<br/>
   Optionally, you can host a highway server yourself, so it becomes even more secure. Encryption would be superfluous then. Keep in mind that it is not necessary though, as the public server is kept running reliably and the only risk you have is someone stealing your room name and password.
-* `highway(room="c3071324-b955-4b9c-a5ce-cf29786d7733")`
+* `highway(room="c3071324-b955-4b9c-a5ce-cf29786d7733")`<br/>
   Rooms in highway are like private channels in Anarchy Online. When you send a message to a room, everyone else in the room gets the message. The highway protocol allows us to join rooms and send messages to rooms. That's why we need to specify room name. For us to be able to send a message into a room, it must be at least 32 characters long. This is one component of making the stack secure.
-* `fernet-encryption(password="pdP9smMfqHYOSjYF", salt="usH6i00p")`
+* `fernet-encryption(password="pdP9smMfqHYOSjYF", salt="usH6i00p")`<br/>
   Because I run this websocket server, I am able to log all the messages that you send into logfiles. Although you can generally trust me, not to publish these, you never know if someone has hacked my server. So you better make sure and encrypt your messages before you send them to me. The encryption and decryption is purely client-side, using AES128 bit CBC under the hood. Everyone must use the same password and salt, otherwise it won't work.
-* `nadynative()`
+* `nadynative()`<br/>
   Finally, the last layer is the nadynative protocol itself. The name was given, because it simply routes all events (and messages are events as well) it receives in the Nadybot native format. It allows full customization up to relaying relayed messages further.
 
 ## Manipulating the stack
