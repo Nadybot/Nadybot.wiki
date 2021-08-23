@@ -186,3 +186,64 @@ the message would become `Nady: You okay over there?`.
 By default, we don't render system-messages, relay-hops or the tradebot hop. If we rendered the system-hop, then city waves would be rendered like `[city-wave] Wave counter started by Nady`, because the source is `system(city-wave)` and the default display formatis simply `%s`, which means: the hop's label or name.
 
 Most people will never need to touch the hop rendering, except for the display of maybe Discord channel names.
+
+## Writing custom modifiers
+
+Custom modules can add any number of custom route modifiers. The only thing you have to do is putting them into a file of its own and then registering them.
+
+An example event modifier file `MyModifier.php`:
+
+```php
+<?php declare(strict_types=1);
+
+namespace User\Modules\MY_MODULE;
+
+use Nadybot\Core\EventModifier;
+use Nadybot\Core\Routing\RoutableEvent;
+
+/**
+ * @EventModifier("my-modifier")
+ * @Description("This modifier does some crazy stuff.
+ * Because it's just an example, I won't be
+ * writing a proper description, sorry.")
+ */
+class MyModifier implements EventModifier {
+
+	public function __construct(): {}
+
+	public function modify(?RoutableEvent $event=null): ?RoutableEvent {
+		// Your code
+	}
+}
+```
+
+Your module can then parse and register your event modifier in it's `@Setup` block:
+
+```php
+<?php declare(strict_types=1);
+
+namespace User\Modules\MY_MODULE;
+
+use Nadybot\Core\Util;
+use Nadybot\Core\MessageHub;
+
+class MyClass {
+	/** @Inject */
+	public Util $util;
+
+	/** @Inject */
+	public MessageHub $messageHub;
+
+	/** @Setup */
+	public function setup(): void {
+		$spec = $this->util->getClassSpecFromClass(MyModifier::class, "EventModifier");
+		$this->messageHub->registerEventModifier($spec);
+	}
+}
+```
+
+You can add any number of modifiers and there are only 3 rules you have to follow:
+
+1. All your modifiers must have a `__construct` function and all modifier parameters you define will be passed to it in the order they were declared. So the order of the parameters of your `__construct` and the `@Param()` blocks must match
+2. If you want your modifier to drop a message, have the `modify()` function return null.
+3. If you want to change the data of the event in your modifier, you have to `clone` it. Otherwise you will change the event itself and all other routes will see the changed event.
