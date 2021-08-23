@@ -42,8 +42,8 @@ To see all types and names you can use as a route destination, use `!route list 
 
 The syntax for adding a route is
 
-* `!route add <from> -> <to'> [<modifiers>]` for a uni-directional or
-* `!route add <from> <-> <to'> [<modifiers>]` for a bidirectional route
+* `!route add <from> -> <to> [<modifiers>]` for a uni-directional or
+* `!route add <from> <-> <to> [<modifiers>]` for a bidirectional route
 
 The Source can be either `type(name)` or just `type`, e.g. `system` or `system(gsp)`. Not giving a name is the same as the name being `*`. So `system` is the same as `system(*)`. Both mean: any system event.
 
