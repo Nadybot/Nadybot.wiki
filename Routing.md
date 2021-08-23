@@ -166,9 +166,16 @@ For each hop, you can decide whether you want to render (display it) or not and 
 
 Let's say, we have a discord routing active to a channel called `Relay` on discord.
 
-By default, discord channels (`discordpriv`) are rendered and this one would be displayed as `[#Relay] Nady: You okay over there?`. If instead, we wanted to display this is `[Discord] Nady: You okay over there?`, we have to change the hop's display format like so:
+By default, discord channels (`discordpriv`) are rendered and this one would be displayed as `[#Relay] Nady: You okay over there?`. If instead, we wanted to display this as `[Discord] Nady: You okay over there?`, we'd have to change the hop's display format like so:
 
 * `!route format display discordpriv Discord`
+
+If instead, we wanted to prefix the channel name with a `D:`, we could do
+
+* `!route format display discordpriv D:%s`
+
+The `%s` will then be replaced with the label of the hop, or - if not set - with the name of the hop.
+This would now look like `[D:Relay] Nady: You okay over there?`
 
 If we also disable the rendering with
 
@@ -176,6 +183,6 @@ If we also disable the rendering with
 
 the message would become `Nady: You okay over there?`.
 
-By default, we don't render system-messages, relay-hops or the tradebot hop. If we rendered the system-hop, then city waves would be rendered like `[city-wave] Wave counter started by Nady`, because the source is `system(city-wave)`.
+By default, we don't render system-messages, relay-hops or the tradebot hop. If we rendered the system-hop, then city waves would be rendered like `[city-wave] Wave counter started by Nady`, because the source is `system(city-wave)` and the default display formatis simply `%s`, which means: the hop's label or name.
 
 Most people will never need to touch the hop rendering, except for the display of maybe Discord channel names.
