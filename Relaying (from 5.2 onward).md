@@ -18,6 +18,8 @@ Currently, supported are
   Using a private channel for the bot-communication and the `agcr` protocol that was provided by the `ALLIANCE_RELAY_MODULE`.
 * `!quickrelay nady`<br/>
   Using the public websocket server to relay between any number of Nadybots with shared online lists
+* `!quickrelay tyr`<br/>
+  Using your own installation of Tyrence's websocket server. As of now, this provides maximum compatibility with Tyrbots.
 
 Even if you want to set up a more sophisticated relay and/or routing, `!quickrelay` will only print the commands to execute, so you're free to change them or just use them as a reference.
 
