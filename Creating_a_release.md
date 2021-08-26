@@ -11,7 +11,7 @@
 6. `git pull` the new tags into the local checkout
 7. Create the RPM package: `rpkg --path packages/rpm build nadybot/Nadybot`
 8. Create the Ubuntu/Debian build:
-   1. `cd debian/; build.sh <release>`
+   1. `cd debian; ./build.sh <release>`
    2. `cd transfer`
    3. `dput ppa:nadybot/release`
 9.  Wait for the releases to finish and copy the Ubuntu version over
