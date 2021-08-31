@@ -154,7 +154,8 @@ Rooms in highway are like private channels in Anarchy Online. When you send a me
 * `aes-gcm-encryption(password="pdP9smMfqHYOSjYF")`<br/>
 Because I run this websocket server, I am able to log all the messages that you send into log files. Although you can generally trust me, not to publish these, you never know if someone has hacked my server. So you better make sure and encrypt your messages before you send them to me. The encryption and decryption is purely client-side, using AES256 bit GCM under the hood. GCM secures the message against tempering and also provides us with a new seed/iv/nonce for every packet. In contrast to the still more common CBC, it's also not vulnerable to padding oracle attack. Everyone must use the same password, otherwise it won't work.
 * `nadynative()`<br/>
-  Finally, the last layer is the nadynative protocol itself. The name was given, because it simply routes all events (and messages are events as well) it receives in the Nadybot native format. It allows full customization up to relaying relayed messages further.
+Finally, the last layer is the nadynative protocol itself. The name was given, because it simply routes all events (and messages are events as well) it receives in the Nadybot native format. It allows full customization up to relaying relayed messages further.<br/><br/>
+*Note: If you share online lists with someone on the relay, you need to make sure not to share uers with them via natinative. Otherwise they will show up twice.*
 
 ## Manipulating the stack
 
