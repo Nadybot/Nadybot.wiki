@@ -226,7 +226,7 @@ An example event modifier file `MyModifier.php`:
 ```php
 <?php declare(strict_types=1);
 
-namespace User\Modules\MY_MODULE;
+namespace Nadybot\User\Modules\MY_MODULE;
 
 use Nadybot\Core\EventModifier;
 use Nadybot\Core\Routing\RoutableEvent;
@@ -238,7 +238,6 @@ use Nadybot\Core\Routing\RoutableEvent;
  * writing a proper description, sorry.")
  */
 class MyModifier implements EventModifier {
-
 	public function modify(?RoutableEvent $event=null): ?RoutableEvent {
 		// Your code
 	}
@@ -250,7 +249,7 @@ Your module can then parse and register your event modifier in it's `@Setup` blo
 ```php
 <?php declare(strict_types=1);
 
-namespace User\Modules\MY_MODULE;
+namespace Nadybot\User\Modules\MY_MODULE;
 
 use Nadybot\Core\Util;
 use Nadybot\Core\MessageHub;
