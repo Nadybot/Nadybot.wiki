@@ -244,7 +244,7 @@ class MyModifier implements EventModifier {
 }
 ```
 
-Your module can then parse and register your event modifier in it's `@Setup` block:
+Your module can then parse and register your event modifier in its `@Setup` block:
 
 ```php
 <?php declare(strict_types=1);
