@@ -26,7 +26,7 @@ You can either list your defined routes as a tree view with `!route`:
 This will give you a list of routes, excluding system messages.
 To include these, use `!route all`.
 
-To et a list view of your routes, use `!route list`
+To get a list view of your routes, use `!route list`
 
 ![!route list](img/route-list.png)
 
