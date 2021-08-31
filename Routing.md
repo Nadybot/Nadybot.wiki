@@ -87,7 +87,7 @@ And if we only want to relay messages that start with a dash, we use
 The last command uses the `if-has-prefix()` modifier which, by default, also
 stops routing event messages, like who went online. If you don't want this:
 
-* `!route add aoorg <-> aopriv if-has-prefix(prefix="-", for-events=flse)`
+* `!route add aoorg <-> aopriv if-has-prefix(prefix="-", for-events=false)`
 
 ### Routing Darknet
 
