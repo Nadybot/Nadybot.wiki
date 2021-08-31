@@ -4,7 +4,7 @@
 
 Since version 5.2.0, Nadybot generates messages in **Event Emitters** and processes them in **Event Receivers**.
 
-Simply speaking, messages are passed from emitters to receivers. From which emitters to which receivers, is fully customizable.
+Simply speaking, messages are passed from emitters to receivers. To which receivers a message is passed, is fully customizable.
 
 Defining from where messages are being routed to where is called **Routing**, and you do this by setting up a **Route**.
 
@@ -23,7 +23,10 @@ You can either list your defined routes as a tree view with `!route`:
 
 ![!route tree](img/route-tree.png)
 
-or in list view with `!route list`
+This will give you a list of routes, excluding system messages.
+To include these, use `!route all`.
+
+To et a list view of your routes, use `!route list`
 
 ![!route list](img/route-list.png)
 
@@ -81,6 +84,11 @@ And if we only want to relay messages that start with a dash, we use
 
 * `!route add aoorg <-> aopriv if-has-prefix(prefix="-")`
 
+The last command uses the `if-has-prefix()` modifier which, by default, also
+stops routing event messages, like who went online. If you don't want this:
+
+* `!route add aoorg <-> aopriv if-has-prefix(prefix="-", for-events=flse)`
+
 ### Routing Darknet
 
 If you configured your `TRADEBOT_MODULE` correctly, your bot will provide you with a new routing source `tradebot`.
@@ -102,19 +110,22 @@ Send all Tradebot messages to our discord channel "Market", but remove the popup
 Our bot is in 2 different alliances. One of them (pegasus) is a mix of all kind of bots and uses the old agcr protocol. The other one (hercules) uses Nadybots only.
 I am assuming that the 2 relays have already been set up with `!relay add pegasus…`
 
-First, we want to communicate with Pegasus by using a dash (`-`) prefix. We want to relay their messages into our org chat only. We don't want to send "XXX came online" messages to them, because that would be annoying in an alliance like this. Since we require a prefix, commands and their answer won't be routed over:
+First, we want to communicate with Pegasus by using a dash (`-`) prefix. We want to relay their messages into our org chat only. We don't want to send "XXX came online" messages to them, because that would be annoying in an alliance like this. Since we require a prefix, commands and their answer won't be routed over. Luckily, `if-has-prefix()` also stops sending event-messages, so the "XXX came online" won't be routed
 
-* `!route add relay(pegasus) <-> aoorg if-has-prefix(prefix="-") remove-online-messages()`
+* `!route add relay(pegasus) <-> aoorg if-has-prefix(prefix="-")
 
 Then we want to communicate with Hercules with an asterisk (`*`) prefix. It's a small alliance, and we want to share online lists (which we can, because we are using the nadynative protocol) and online messages. This relay should also be routed to the org channel, but in addition to the guest channel and vice verse:
 
-* `!route add relay(hercules) <-> aoorg if-has-prefix(prefix="*")`
-* `!route add relay(hercules) <-> aopriv if-has-prefix(prefix="*")`
+* `!route add relay(hercules) <-> aoorg if-has-prefix(prefix="*", for-events=false)`
+* `!route add relay(hercules) <-> aopriv if-has-prefix(prefix="*", for-events=false)`
 
 And because we're in a good mood, we also want to relay these messages into our Discord channel "Relay" and our web chat, again with prefix:
 
 * `!route add relay(hercules) <-> discordpriv(Relay) if-has-prefix(prefix="*")`
 * `!route add relay(hercules) <-> web if-has-prefix(prefix="*")`
+
+Because web and discord currently don't provide "XXX came online" messages,
+there is no need to stop `if-has-prefix()` from not routing them.
 
 ## Colors
 
@@ -124,7 +135,7 @@ A classic routed message could look like this if coming from the private channel
 
 * `[Guest] Nady: You guys okay over there?`
 
-`Guest` is the only hop (the source) this message has passed. The destination is never a hop from a colorization perspective.
+`Guest` is the only hop (the source) this message has passed. The destination is never a hop from a colorization perspective, it's a destination.
 
 Although this hop is displayed as `Guest`, we know that the type is aopriv and the actual name is our bot's name. Every hop has a third attribute called "label" which is used to override the name. You've seen it with this `Guest`, but also with relays between orgs when messages weren't coming from `[Nadybot Testers]`, but rather `[NBT]`. This is due to a setting in the RELAY_MODULE which allows you to specify a short name for your org.
 
@@ -132,7 +143,7 @@ We have to keep that in mind, because it can be a pitfall when choosing how to c
 
 ### Message color
 
-To get a list of all defined colors, use `!route color`. More specific routes are preferred over more generic ones.
+To get a list of all defined colors, use `!route color`. More specific routes are preferred over more generic ones. The order in which the colors are listed is the order in which they are processed: top to bottom, first match wins.
 
 The message text's color is determined by a message's first passed hop (meaning: where it was created). Inside a bot, you usually never pass more than 1 hop, but when you relay between orgs, then several hops are being passed. Consider the following example:
 
@@ -146,6 +157,19 @@ To set the color of messages sent **from** a private channel, use
 
 This will also set the color of our own private channel's messages if it's relayed into our org channel, unless it's overwritten with a more specific hop like `aopriv(Mybotname)`
 
+You can also define colors depending on where a hop is being rendered:
+
+* `!route color text pick aopriv -> web`
+
+This will define the color of **any** private channel displayed in the webui. While this might sound overly complicated, it gives us a lot of freedom as to what the looks of our private channel should be. Look at this example:
+
+* `!route color text set aopriv FF0000`
+* `!route color text set aopriv -> aopriv FFFF00`
+
+This would rendered routed private channels red, except for those routed into a private channel, where it would render the text yellow. How is this useful? You can have completely different color schemas for org and guest chat as well as web chat. And discord. If it had colors...
+
+Keep in mind that the most specific routing color will be picked, so the order which is displayed in `!route color` is the order in which they are checked.
+
 ### Tag color
 
 To change the color of the `[Guest]` tag, use
@@ -157,6 +181,12 @@ To change the color of the `[NBT]` tag, use
 * `!route color tag pick aoorg`
 
 Once again, this would also change how tags are displayed in an `aoorg <-> aopriv` route, unless you specify colors more specific like `!route color tag pick aoorg(Nadybot Testers)`. This would color the `[NBT]` tag in the chosen color, regardless of all other orgs.
+
+Alternatively, you can alsways use `source -> dest` color specifiers, like
+
+* `!route color tag pick aopriv -> aoorg`
+
+which would only change how private channel tags are rendered in your org chat - not in yout private chat.
 
 ### Hop display
 
@@ -209,8 +239,6 @@ use Nadybot\Core\Routing\RoutableEvent;
  */
 class MyModifier implements EventModifier {
 
-	public function __construct(): {}
-
 	public function modify(?RoutableEvent $event=null): ?RoutableEvent {
 		// Your code
 	}
@@ -244,6 +272,6 @@ class MyClass {
 
 You can add any number of modifiers and there are only 3 rules you have to follow:
 
-1. All your modifiers must have a `__construct` function and all modifier parameters you define will be passed to it in the order they were declared. So the order of the parameters of your `__construct` and the `@Param()` blocks must match
+1. If your modifier defines any parameters, they will be passed to the class's `__construct()` function in the order they were declared. So the order of the parameters of your `__construct` and the `@Param()` blocks must match.
 2. If you want your modifier to drop a message, have the `modify()` function return null.
 3. If you want to change the data of the event in your modifier, you have to `clone` it. Otherwise you will change the event itself and all other routes will see the changed event.

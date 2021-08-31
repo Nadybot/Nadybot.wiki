@@ -32,7 +32,7 @@ A minimum relay consists of
 
 These are also called layers, building blocks of a stack.
 
-To create such a relay, you use `!relay add <name> <transport> <protocol>`. Nadybot allows you to have any number of relays active simultaneously. Your org can be a member in multiple alliances or just use different relays depending on the capabilities of the other bots.
+To create such a relay, you use `!relay add <name> <transport> <protocol>`. Nadybot allows you to have any number of relays active simultaneously. Your org can be a member in multiple alliances, or just use different relays depending on the capabilities of the other bots.
 
 Relays also allow any number of extra layers between the transport and the protocol, for example encryption. Some setups even require such extra layers, but this will be explained later.
 

@@ -3,7 +3,7 @@
 Nadybot can interact with Discord in 2 ways:
 
 * Send notifications into a configured channel
-* Relay messages and commands between a Discord channel and the org and/org private channel of the bot
+* Relay messages and commands between a Discord channel and any other channel of the bot.
 
 Both require a working and registered bot in Discord and an authentication token. For relaying, you also need a permanent connection to the discord gateway which is provided by the `DISCORD_GATEWAY_MODULE`.
 
@@ -39,16 +39,21 @@ It will instantly try and validate if this is a valid token.
 
 The token you copied will be used to log in as the bot. If you watch your bot's log, it should now show you that the Gateway module logs into the gateway and starts receiving events.
 
+## Message relaying
+
+Once you have your Discord access token setup, it is time to set up the routing for your channels.
+
+`!route list src` should show you all the discord channels of your server. If you want to relay messages to and from any of these, you can use:
+
+* `!route add discordpriv(relay test) <-> aoorg`
+
+to set up message routing between your discord channel "relay test" and your org chat. See [Message Routing](Routing) for more information on setting this up, like only routing when messages have a prefix, etc.
+
 ## Configuring notifications
 
-Once you have your Discord access token setup, it is time to choose which Discord channels the bot will use. There's 2 different channels:
+While message routing hasn't been rolled out to all of the bot, you can specify a channel for receiving notifications.
 
-* One channel for receiving notifications
-* One channel for relaying into
-
-Both channels can be the same, but you have the choice to use separate ones.
-
-In order to set these channels, you can either do it manually or use a channel picker.
+In order to set this channel, you can either do it manually or use a channel picker.
 
 ### Manual way
 
@@ -67,12 +72,6 @@ This, again, will be validated immediately. If your Discord bot does not have ac
 ### Easy way
 
 For this, you need to be connected to the Discord via the gateway module. Just run `!discord notify` and pick a channel. Done.
-
-## Configuring the Discord relay
-
-First, you have to pick the channel to relay into. Do this by issuing a `!discord relay`. You should see a choice list of all channels known to your bot. Pick one.
-
-Next, send a `!config DISCORD_GATEWAY_MODULE` and configure what and when to relay as well as colors to your liking. The bot should start relaying instantly.
 
 ## Calling bot commands
 
