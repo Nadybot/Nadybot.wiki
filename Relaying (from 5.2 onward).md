@@ -13,13 +13,13 @@ For everyone who doesn't want to bother how things work under the hood, I create
 Currently, supported are
 
 * `!quickrelay old`<br/>
-  Using a private channel for the bot-communication and the old Nadybot protocol
+Using a private channel for the bot-communication and the old Nadybot protocol
 * `!quickrelay alliance`<br/>
-  Using a private channel for the bot-communication and the `agcr` protocol that was provided by the `ALLIANCE_RELAY_MODULE`.
+Using a private channel for the bot-communication and the `agcr` protocol that was provided by the `ALLIANCE_RELAY_MODULE`.
 * `!quickrelay nady`<br/>
-  Using the public websocket server to relay between any number of Nadybots with shared online lists
+Using the public websocket server to relay between any number of Nadybots with shared online lists
 * `!quickrelay tyr`<br/>
-  Using your own installation of Tyrence's websocket server. As of now, this provides maximum compatibility with Tyrbots.
+Using your own installation of Tyrence's websocket server. As of now, this provides maximum compatibility with Tyrbots.
 
 Even if you want to set up a more sophisticated relay and/or routing, `!quickrelay` will only print the commands to execute, so you're free to change them or just use them as a reference.
 
