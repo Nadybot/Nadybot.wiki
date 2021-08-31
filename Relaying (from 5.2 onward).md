@@ -131,7 +131,7 @@ New relay between Nadybots:
 ```text
 !relay add nady websocket(server="wss://ws.nadybot.org")
 highway(room="c3071324-b955-4b9c-a5ce-cf29786d7733")
-fernet-encryption(password="pdP9smMfqHYOSjYF", salt="usH6i00p")
+aes-gcm-encryption(password="pdP9smMfqHYOSjYF")
 nadynative()
 ```
 
@@ -147,12 +147,12 @@ While AMQP has been the transport of choice until recently, it does not support 
 The full nadynative stack looks like this:
 
 * `websocket(server="wss://ws.nadybot.org")`<br/>
-  We use a public websocket service that I provide for everyone. Data is SSL encrypted, and it has a proper SSL certificate. This Websocket server speaks a protocol called "highway".<br/>
-  Optionally, you can host a highway server yourself, so it becomes even more secure. Encryption would be superfluous then. Keep in mind that it is not necessary, though, as the public server is kept running reliably and the only risk you have is someone stealing your room name and password.
+We use a public websocket service that I provide for everyone. Data is SSL encrypted, and it has a proper SSL certificate. This Websocket server speaks a protocol called "highway".<br/>
+Optionally, you can host a highway server yourself, so it becomes even more secure. Encryption would be superfluous then. Keep in mind that it is not necessary, though, as the public server is kept running reliably and the only risk you have is someone stealing your room name and password.
 * `highway(room="c3071324-b955-4b9c-a5ce-cf29786d7733")`<br/>
-  Rooms in highway are like private channels in Anarchy Online. When you send a message to a room, everyone else in the room gets the message. The highway protocol allows us to join rooms and send messages to rooms. That's why we need to specify room name. For us to be able to send a message into a room, it must be at least 32 characters long. This is one component of making the stack secure.
-* `fernet-encryption(password="pdP9smMfqHYOSjYF", salt="usH6i00p")`<br/>
-  Because I run this websocket server, I am able to log all the messages that you send into log files. Although you can generally trust me, not to publish these, you never know if someone has hacked my server. So you better make sure and encrypt your messages before you send them to me. The encryption and decryption is purely client-side, using AES128 bit CBC under the hood. Everyone must use the same password and salt, otherwise it won't work.
+Rooms in highway are like private channels in Anarchy Online. When you send a message to a room, everyone else in the room gets the message. The highway protocol allows us to join rooms and send messages to rooms. That's why we need to specify room name. For us to be able to send a message into a room, it must be at least 32 characters long. This is one component of making the stack secure.
+* `aes-gcm-encryption(password="pdP9smMfqHYOSjYF")`<br/>
+Because I run this websocket server, I am able to log all the messages that you send into log files. Although you can generally trust me, not to publish these, you never know if someone has hacked my server. So you better make sure and encrypt your messages before you send them to me. The encryption and decryption is purely client-side, using AES256 bit GCM under the hood. GCM secures the message against tempering and also provides us with a new seed/iv/nonce for every packet. In contrast to the still more common CBC, it's also not vulnerable to padding oracle attack. Everyone must use the same password, otherwise it won't work.
 * `nadynative()`<br/>
   Finally, the last layer is the nadynative protocol itself. The name was given, because it simply routes all events (and messages are events as well) it receives in the Nadybot native format. It allows full customization up to relaying relayed messages further.
 
