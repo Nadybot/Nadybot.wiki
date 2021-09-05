@@ -26,7 +26,7 @@ You can either list your defined routes as a tree view with `!route`:
 This will give you a list of routes, excluding system messages.
 To include these, use `!route all`.
 
-To et a list view of your routes, use `!route list`
+To get a list view of your routes, use `!route list`
 
 ![!route list](img/route-list.png)
 
@@ -87,7 +87,7 @@ And if we only want to relay messages that start with a dash, we use
 The last command uses the `if-has-prefix()` modifier which, by default, also
 stops routing event messages, like who went online. If you don't want this:
 
-* `!route add aoorg <-> aopriv if-has-prefix(prefix="-", for-events=flse)`
+* `!route add aoorg <-> aopriv if-has-prefix(prefix="-", for-events=false)`
 
 ### Routing Darknet
 
@@ -226,7 +226,7 @@ An example event modifier file `MyModifier.php`:
 ```php
 <?php declare(strict_types=1);
 
-namespace User\Modules\MY_MODULE;
+namespace Nadybot\User\Modules\MY_MODULE;
 
 use Nadybot\Core\EventModifier;
 use Nadybot\Core\Routing\RoutableEvent;
@@ -238,19 +238,18 @@ use Nadybot\Core\Routing\RoutableEvent;
  * writing a proper description, sorry.")
  */
 class MyModifier implements EventModifier {
-
 	public function modify(?RoutableEvent $event=null): ?RoutableEvent {
 		// Your code
 	}
 }
 ```
 
-Your module can then parse and register your event modifier in it's `@Setup` block:
+Your module can then parse and register your event modifier in its `@Setup` block:
 
 ```php
 <?php declare(strict_types=1);
 
-namespace User\Modules\MY_MODULE;
+namespace Nadybot\User\Modules\MY_MODULE;
 
 use Nadybot\Core\Util;
 use Nadybot\Core\MessageHub;
