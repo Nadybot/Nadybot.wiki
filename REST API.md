@@ -105,15 +105,14 @@ var_dump(json_decode($result));
 
 ### Python
 
-Yak found the time to write a Python client for the API, so you all have an easier time.
+Yak found the time to write a Python client for the API, so you all have an easier time. It can be installed via `pip install nadypy` and contains fully typed models for all API endpoints, wrappers for requests and authentication via both aforementioned methods.
 
 The full documentation can be found on [the project's page](https://github.com/Nadybot/nadypy), but here's the quick version:
 
 ```python
 from nadypy import SignedAuthClient
 from nadypy.models import SystemInformation
-from nadypy.api.default import get_sysinfo
-from nadypy.types import Response
+from nadypy.api.system import get_sysinfo
 from typing import Optional
 
 
