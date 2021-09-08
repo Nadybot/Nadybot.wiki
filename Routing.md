@@ -1,5 +1,9 @@
 # The Nadybot routing stack
 
+Routes allow you to configure the flow of messages inside the bot. This applies to messages sent by the bot as well as messages sent by players.
+
+For the impatient: `!route add aopriv <-> aoorg` allows you to set up "relaying" of the bot's private channel into the org channel and vice versa.
+
 ## Terminology
 
 Since version 5.2.0, Nadybot generates messages in **Event Emitters** and processes them in **Event Receivers**.
@@ -39,7 +43,11 @@ None of the routes has any modifiers defined.
 
 To see all types and names you can use as a routing source, use `!route list src`.
 
+![!route list src](img/route-list-src.png)
+
 To see all types and names you can use as a route destination, use `!route list dst`.
+
+![!route list dst](img/route-list-dst.png)
 
 ## Adding a route
 
@@ -144,6 +152,10 @@ We have to keep that in mind, because it can be a pitfall when choosing how to c
 ### Message color
 
 To get a list of all defined colors, use `!route color`. More specific routes are preferred over more generic ones. The order in which the colors are listed is the order in which they are processed: top to bottom, first match wins.
+
+![!route color](img/route-color.png)
+
+In this example, you can see that there are 2 definitions for `aoorg`, but `aoorg(Nadybot Testers)` is more specific. This just means that messages from the org channel of `Nadybot Testers` will have gray text, all other org messages will be yellow/golden.
 
 The message text's color is determined by a message's first passed hop (meaning: where it was created). Inside a bot, you usually never pass more than 1 hop, but when you relay between orgs, then several hops are being passed. Consider the following example:
 
