@@ -49,6 +49,18 @@ Once you have your Discord access token setup, it is time to set up the routing 
 
 to set up message routing between your discord channel "relay test" and your org chat. See [Message Routing](Routing) for more information on setting this up, like only routing when messages have a prefix, etc.
 
+### Discord channels with emojis
+
+Because discord channels can contain emojis, which Anarchy Online cannot display properly, routing to and from such a channel is different, because you can't just copy & paste its name.
+
+Discord channels with special characters in their name also list their channel ID in the source/destination list:
+
+`discordpriv(🥳-party-channel) or discordpriv(885469241694912522)`
+
+Just use the latter version for setting up routes or configuring colors:
+
+`!route add tradebot(*) -> discordpriv(885469241694912522) remove-popups(remove-links=true)`
+
 ## Configuring notifications
 
 While message routing hasn't been rolled out to all of the bot, you can specify a channel for receiving notifications.

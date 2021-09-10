@@ -99,24 +99,28 @@ stops routing event messages, like who went online. If you don't want this:
 
 ### Routing Darknet
 
-If you configured your `TRADEBOT_MODULE` correctly, your bot will provide you with a new routing source `tradebot`.
+If you configured your `TRADEBOT_MODULE` correctly, your bot will provide you with a new routing source `tradebot(Darknet-*)`.
 
 Route all Tradebot messages into your org chat:
 
-* `!route add tradebot -> aoorg`
+* `!route add tradebot(*) -> aoorg`
 
 Send all Tradebot messages that contain the word "machi" (case-insensitive) to Nady:
 
-* `!route add tradebot -> aotell(Nady) if-matches(text=machi)`
+* `!route add tradebot(*) -> aotell(Nady) if-matches(text=machi)`
 
 Send all Tradebot messages to our discord channel "Market", but remove the popups to report people, because it doesn't work with Discord anyway:
 
-* `!route add tradebot -> discordpriv(Market) remove-popups()`
+* `!route add tradebot(*) -> discordpriv(Market) remove-popups(remove-links=true)`
+
+Same as above, but only routing lootrights and using the discord channel ID instead of the name:
+
+* `!route add tradebot(*-lootrights) -> discordpriv(885469241694912522) remove-popups(remove-links=true)`
 
 ### Relaying to 2 alliances
 
 Our bot is in 2 different alliances. One of them (pegasus) is a mix of all kind of bots and uses the old agcr protocol. The other one (hercules) uses Nadybots only.
-I am assuming that the 2 relays have already been set up with `!relay add pegasus…`
+I am assuming that the 2 relays have already been set up with `!relay add pegasus…` [See here how to setup relays](Relaying%20(from%205.2%20onward)).
 
 First, we want to communicate with Pegasus by using a dash (`-`) prefix. We want to relay their messages into our org chat only. We don't want to send "XXX came online" messages to them, because that would be annoying in an alliance like this. Since we require a prefix, commands and their answer won't be routed over. Luckily, `if-has-prefix()` also stops sending event-messages, so the "XXX came online" won't be routed
 
