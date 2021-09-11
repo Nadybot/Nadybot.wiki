@@ -1,4 +1,7 @@
-## Example export:
+# The official Nadybot export format
+
+## Example export
+
 ```json
 {
 	"alts": [
@@ -222,7 +225,7 @@
 }
 ```
 
-## Schema:
+## Schema
 
 ```json
 {

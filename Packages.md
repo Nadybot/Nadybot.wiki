@@ -1,4 +1,6 @@
-# Installation
+# Nadybot package for easy install
+
+## Installation
 
 Nadybot provides packages in both RPM and DEB format. These will install Nadybot globally as a service that can start automatically when your machine boots up and also provide a small configuration utility to get you started.
 
@@ -6,7 +8,7 @@ This comes with the additional benefit of a system-wide, secure installation wit
 
 The downside is, that the configuration tool only supports one SQLite database per bot (and not MySQL), but you can always manually change the settings later.
 
-## Ubuntu 18.04
+### Ubuntu 18.04
 
 Because Ubuntu 18.04 doesn't ship with PHP7.4, we need to enable the repository
 that provides it alongside with Nadybot:
@@ -19,7 +21,7 @@ sudo apt-get update
 sudo apt -y install nadybot
 ```
 
-## Ubuntu 20.04 or newer
+### Ubuntu 20.04 or newer
 
 Unbuntu 20.04 and newer come with the correct PHP version packaged, so all we need to do is enable the PPA and install Nadybot:
 
@@ -30,14 +32,14 @@ sudo apt-get update
 sudo apt -y install nadybot
 ```
 
-## Fedora 33, 34
+### Fedora 33, 34
 
 ```bash
 sudo dnf copr enable nadybot/Nadybot
 sudo dnf install -y nadybot
 ```
 
-## CentOS 7
+### CentOS 7
 
 CentOS 7 doesn't come with PHP7.4, so we also need to enable the repository from Remi that provides us with PHP7.4
 
@@ -50,7 +52,7 @@ sudo yum -y copr enable nadybot/Nadybot
 sudo yum install -y nadybot
 ```
 
-## CentOS 8
+### CentOS 8
 
 CentOS 8 also doesn't come with PHP7.4, so we also need to enable the repository from Remi that provides us with PHP7.4
 
@@ -63,7 +65,7 @@ sudo dnf -y copr enable nadybot/Nadybot
 sudo dnf install -y nadybot
 ```
 
-# Initial Configuration
+## Initial Configuration
 
 The configuration file for Nadybot resides in `/etc/nadybot/config.php`.
 Since it's written in PHP, it could be easy to screw up the syntax, so
@@ -75,25 +77,25 @@ nadybot
 
 and you will see a little GUI that allows you to setup your bot in a minute:
 
-## Account information
+### Account information
 
 Use the arrow keys to move between the fields and press &lt;return&gt; once you have all your settings in
 
 ![nadybot config tool](img/nadybot-config-1.png)
 
-## Dimension
+### Dimension
 
 Usually, you want to make a bot for Rubi-Ka and not test or 2019, so that's preselected.
 
 ![nadybot config tool](img/nadybot-config-2.png)
 
-## Modules
+### Modules
 
 If you are new to the bot, select "All", which is why it's the default. You can always change these any of these settings later by re-running `nadybot`.
 
 ![nadybot config tool](img/nadybot-config-3.png)
 
-# Starting the bot
+## Starting the bot
 
 Once configuration is done, the bot service can be started with
 
@@ -123,7 +125,7 @@ This means, the bot is up and running and you can configure it with NadyUI at [t
 
 > **Note:** The default settings only allow configuration via the webfrontend if you run the bot on your local machine, not if you are installing remotely via SSH.
 
-# Automatic start after each boot
+## Automatic start after each boot
 
 If you are happy with your configuration, you can tell your OS to automatically start the bot on each reboot with
 
@@ -131,7 +133,7 @@ If you are happy with your configuration, you can tell your OS to automatically 
 sudo systemctl enable nadybot
 ```
 
-# Running multiple bots
+## Running multiple bots
 
 The packages also supports running multiple bots with just 1 installation.
 

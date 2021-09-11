@@ -10,7 +10,7 @@ Installation of NadyUI is fairly straightforward depending on your setup. Type t
 
 You can choose between two release channels: `unstable` and `stable`. Stable will always be compatible with the latest available Nadybot version, while unstable might require a development version of Nadybot, but provide more features. Choose what suits your needs.
 
-```
+```text
 !config mod WEBSERVER_MODULE enable all
 !settings save api 1
 !settings save webserver 1
@@ -25,7 +25,7 @@ The default port the webserver will run on is 8080. If you want to change that, 
 
 If you followed the steps above and are not running Nadybot locally, additional configuration on your operating system might be required, for example, allowing traffic to the port in your firewall.
 
-When running locally, the URL for NadyUI will be http://localhost:8080, otherwise it will be http://remote-ip:8080
+When running locally, the URL for NadyUI will be [http://localhost:8080](http://localhost:8080), otherwise it will be [http://remote-ip:8080](http://remote-ip:8080)
 
 Assuming you got all that figured, you can now access NadyUI by opening the URL in your browser. It will ask you for a username and password, which you will have to acquire every time you access it. You can get these credentials by running `!webauth` and entering your AO name and the password you received.
 
