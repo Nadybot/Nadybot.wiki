@@ -181,6 +181,6 @@ For this to work, setup a new nadynative stack first:
 
 1. Use `!quickrelay nady` to get a good configuration and run the suggested `!relay`-command (not the `!route`-commands) on all bots you want to share the online list with
 2. Run the following on all bots that should share online lists:
-   1. `!route add aoorg -> relay(nady)`
-   2. `!route add aopriv -> relay(nady)`
+   1. `!route add aoorg -> relay(nady)` <- this pushes the org online list
+   2. `!route add aopriv -> relay(nady)` <- this pushes the guest channel online list. If you don't want to publish it, don't run this!
 3. Use `!online all` from now on to see everyone using this relay, or `!setting save online_show_relay 1` to make this the default behavior.
