@@ -172,3 +172,15 @@ So if something isn't working, make sure to check if the command reports the rel
 You cannot modify a stack, you can only delete it and create a new one. The complexity of this would be way too much to handle properly.
 
 To assist you in deleting and re-creating your stack, there is the `!relay describe <name>` command, which will print the command to enter to create this very stack.
+
+## Relaying online lists only
+
+If you are already in an existing relay-setup and cannot (or don't want to) switch to a more modern setup, you can also use the nadynative protocol in parallel to an already existing relay-setup.
+
+For this to work, setup a new nadynative stack first:
+
+1. Use `!quickrelay nady` to get a good configuration and run the suggested `!relay`-command (not the `!route`-commands) on all bots you want to share the online list with
+2. Run the following on all bots that should share online lists:
+   1. `!route add aoorg -> relay(nady)`
+   2. `!route add aopriv -> relay(nady)`
+3. Use `!online all` from now on to see everyone using this relay, or `!setting save online_show_relay 1` to make this the default behavior.
