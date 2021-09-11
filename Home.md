@@ -41,8 +41,9 @@ I am trying to write some Wiki guides about certain features of the bot, but it'
 
 * [Upgrading from BudaBot](Upgrading)
 * [Switching from BeBot](Upgrading#switching-from-bebot-068-or-later)
-* [Howto setup relaying between bots?](Relaying)
+* [Howto setup relaying between bots on 5.2+?](Relaying%20(from%205.2%20onward))
+* [Howto setup relaying between bots until 5.1.3?](Relaying%20(until%205.2))
 * [Nadybot and Discord](Discord)
 * [Nadybot as a raidbot](Raid-management)
-* [Setting up AOCharProxy](AOChatProxy)
+* [Setting up AOChatProxy](AOChatProxy)
 * [What is NadyUI?](NadyUI)
