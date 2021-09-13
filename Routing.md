@@ -124,7 +124,7 @@ I am assuming that the 2 relays have already been set up with `!relay add pegasu
 
 First, we want to communicate with Pegasus by using a dash (`-`) prefix. We want to relay their messages into our org chat only. We don't want to send "XXX came online" messages to them, because that would be annoying in an alliance like this. Since we require a prefix, commands and their answer won't be routed over. Luckily, `if-has-prefix()` also stops sending event-messages, so the "XXX came online" won't be routed
 
-* `!route add relay(pegasus) <-> aoorg if-has-prefix(prefix="-")
+* `!route add relay(pegasus) <-> aoorg if-has-prefix(prefix="-")`
 
 Then we want to communicate with Hercules with an asterisk (`*`) prefix. It's a small alliance, and we want to share online lists (which we can, because we are using the nadynative protocol) and online messages. This relay should also be routed to the org channel, but in addition to the guest channel and vice verse:
 
