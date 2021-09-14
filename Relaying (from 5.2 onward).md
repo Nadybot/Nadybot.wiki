@@ -121,7 +121,7 @@ Old relay from the `ALLIANCE_RELAY_MODULE`:
 Old Nadybot relay using AMQP:
 
 ```text
-!relay add amqp amqp(exchange="alliance", server="127.0.0.1", user="guest", "password"="guest") grcv2()
+!relay add amqp amqp(exchange="alliance", server="127.0.0.1", user="guest", password="guest") grcv2()
 ```
 
 As you can see, these are all using one transport and one protocol and no layers. So what's the fuzz with layers?
