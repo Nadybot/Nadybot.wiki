@@ -39,6 +39,7 @@ Depending on your background, I have written several guides how to install the b
 
 I am trying to write some Wiki guides about certain features of the bot, but it's nowhere near complete by now:
 
+* [Screencasts](Screencasts)
 * [Upgrading from BudaBot](Upgrading)
 * [Switching from BeBot](Upgrading#switching-from-bebot-068-or-later)
 * [Howto setup relaying between bots on 5.2+?](Relaying%20(from%205.2%20onward))
