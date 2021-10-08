@@ -204,6 +204,43 @@ Alternatively, you can alsways use `source -> dest` color specifiers, like
 
 which would only change how private channel tags are rendered in your org chat - not in yout private chat.
 
+### Via colors
+
+Starting with Nadybot 5.2.2, colors can also be defined based on which hop they pass. This is especially useful if you want to pick colors depending on the relay the message came from.
+
+The syntax is the same as for regular color specification, but you add an additional `via type(name)` to the end (resp. before the color). A few examples:
+
+```text
+!route color text set aoorg via relay(ally1) #990099
+!route color tag set aoorg via relay(ally1) #ffffff
+
+!route color text pick aoorg via relay(ally1)
+!route color text pick aoorg -> aopriv via relay(ally1)
+```
+
+### Priority
+
+The priority in which colors are applied is the same in which they are listed in the `!route color` command (top highest, bottom lowest).
+
+The highest priority is the specification of the source - the longer the higher the priority. `aoorg(Nadybot Testers)` is more specific than `aoorg`.
+
+The second highest priority is the destination of the color (given with `-> type(name)`). More specific destinations are a higher priority.
+
+The third priority is the via clause, which is only considered if the first 2 priorities are the same. Generally, the ranking would be:
+
+1. `aoorg(Nadybot Testers) -> aopriv via relay(ally1)`
+2. `aoorg(Nadybot Testers) -> aopriv`
+3. `aoorg(Nadybot Testers) via relay(ally1)`
+4. `aoorg(Nadybot Testers)`
+5. `aoorg(*) -> aopriv via relay(ally1)`
+6. `aoorg(*) -> aopriv`
+7. `aoorg(*) via relay(ally1)`
+8. `aoorg(*)`
+9. `aoorg -> aopriv via relay(ally1)`
+10. `aoorg -> aopriv`
+11. `aoorg via relay(ally1)`
+12. `aoorg`
+
 ### Hop display
 
 To see a list of all currently defined hop display formats, use `!route format`. By default, there are already several defined.
