@@ -4,7 +4,7 @@
 
 AOAuth is a protocol and a service that allows you to authenticate yourself against Non-AnarchyOnline services with an Anarchy Online account.
 
-In short: you can create an account on [https://aoauth.org](https://aoauth.org) with a username and password of your choice and then link Anarchy Online characters to this account. This is verified by sending these characters a message in-game that needs to be confirmed. From then on, the AOAuth server knows your character is connected to your account and when asked to authenticate one of these characters will grant permission.
+In short: you can create an account on [https://aoauth.org](https://aoauth.org) with a username and password of your choice and then link Anarchy Online characters to this account. This is verified by sending these characters a message in-game that needs to be confirmed. From then on, the AOAuth server knows your character is connected to your account and, when asked to authenticate one of these characters, will grant permission.
 
 This allows you to authenticate against web services as an Anarchy Online character.
 
