@@ -117,6 +117,19 @@ Same as above, but only routing lootrights and using the discord channel ID inst
 
 * `!route add tradebot(*-lootrights) -> discordpriv(885469241694912522) remove-popups(remove-links=true)`
 
+### Routing selected tower events to discord and notify
+
+Let's assume you are a PvP org, clan side, and want to have all tower attacks of clan fields in your Discord, channel name "attacks". You also want to notify everyone with `@here` so they get pinged:
+
+* `!route add system(tower-attack) -> discordpriv(attacks) if-matches(text="attacked <clan>") change-message(add-prefix="@here ") remove-popups()`
+
+The first modifier `if-matches` will check for the text `attacked <clan>`. You probably need to know some internals to figure that one out. `<clan>` is a configurable color for the side clan and part of the message that's being sent when a tower field is attacked, because the message will contain the name of the org being attacked, colored in the side-color. So a full example text would look like this: `<omni>Obeja<end> attacked <clan>Vengeance<end>…` followed by some more stuff, like name of the attacker, etc.
+
+The second modifier will add `@here ` (notice the trailing space) in front of the `X attacked Y` message and
+
+the third modifier will then remove the popup, because that's super annoying on Discord.
+
+
 ### Relaying to 2 alliances
 
 Our bot is in 2 different alliances. One of them (pegasus) is a mix of all kind of bots and uses the old agcr protocol. The other one (hercules) uses Nadybots only.
