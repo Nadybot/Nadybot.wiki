@@ -208,7 +208,7 @@ In order to send sync events, you can either enable these as outgoing on the rel
 
 > *Note: if you enable incoming events of a certain type, they will be allowed regardless of who sends them over the relay. You cannot choose to only accept `sync(worldboss)` events from a certain bot, you can only limit it to the relay the bot is on.*
 
-If you want one bot to be able to set the (tara) timer and all the other bots should just receive updates to their local (tara) timers, you have to enable incoming `sync(worldboss)` on all your bots except the "master"[^1] (sender) and very likely outgoing `sync(worldboss)` on your sender. If you then type `!tara kill` on your sender, all the other bots (receivers) will get their tara timers set accordingly.
+If you want one bot to be able to set the (tara) timer and all the other bots should just receive updates to their local (tara) timers, you have to enable incoming `sync(worldboss)` on all your bots except the "master"<sup>[1](#master)</sup> (sender) and very likely outgoing `sync(worldboss)` on your sender. If you then type `!tara kill` on your sender, all the other bots (receivers) will get their tara timers set accordingly.
 
 ### Requirements:
 
@@ -222,4 +222,6 @@ In order to relay sync events, there are 3 requirements:
 
 In short: you can create a relay, just to relay events. If you are currently using a relay to communicate with your alliance that is not speaking nadynative, simply set up another one and use it exclusively for event relaying and/or online list sharing.
 
-[^1]: I do not like to use the terms "master" and "slave" and in this context "sender" and "receiver" are the proper terms to use. Sadly, there are still a lot of people who are having an easier time understanding the "old" terms.
+***
+
+[<a name="master">1</a>]: I do not like to use the terms "master" and "slave" and in this context "sender" and "receiver" are the proper terms to use. Sadly, there are still a lot of people who are having an easier time understanding the "old" words.
