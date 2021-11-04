@@ -184,3 +184,42 @@ For this to work, setup a new nadynative stack first:
    1. `!route add aoorg -> relay(nady)` <- this pushes the org online list
    2. `!route add aopriv -> relay(nady)` <- this pushes the guest channel online list. If you don't want to publish it, don't run this!
 3. Use `!online all` from now on to see everyone using this relay, or `!setting save online_show_relay 1` to make this the default behavior.
+
+## Relaying non-routable events
+
+Relays are able to relay 2 types of events:
+
+1. Routable events
+2. Non-routable (sync) events
+
+Routable events are those that originate in a channel and can thus be routed into another channel. Currently, there's only the `online` event as a routable event and this will probably stay like this for a while.
+
+Non-routable events are basically all the other events. There is a special sub-type, called "sync events" - all of which have a name in the form "sync(*)" - which you can relay via your nadynative relay.
+
+Currently, the only relay protocol supporting these sync events, is the nadynative() protocol. It doesn't matter which transport you're using (private channel, tell, websocket, AMQP), but the protocol on top has to be nadynative.
+
+You can configure your nadynative relays for syncing of events with `!relay config <relay name>`. If your relay is named `nady`, it could look like this:
+
+![!relay config output](img/relay-config.png)
+
+In order to receive sync events from other bots, you have to enable Incoming events of that type. So if you want other bots to be able to send you a tara timer, you have to enable incoming `sync(worldboss)` events.
+
+In order to send sync events, you can either enable these as outgoing on the relay, or prefix the command generating them with `!sync`. If you always want to propagate your tara timers, enable outgoing `sync(worldboss)` events, otherwise, you can also sync them once with e.g. `!sync tara kill`.
+
+> *Note: if you enable incoming events of a certain type, they will be allowed regardless of who sends them over the relay. You cannot choose to only accept `sync(worldboss)` events from a certain bot, you can only limit it to the relay the bot is on.*
+
+If you want one bot to be able to set the (tara) timer and all the other bots should just receive updates to their local (tara) timers, you have to enable incoming `sync(worldboss)` on all your bots except the "master"[^1] (sender) and very likely outgoing `sync(worldboss)` on your sender. If you then type `!tara kill` on your sender, all the other bots (receivers) will get their tara timers set accordingly.
+
+### Requirements:
+
+In order to relay sync events, there are 3 requirements:
+
+1. You need to have all the bots who want to receive and/or send these events on the same relay.
+2. This relay must "speak" the nadynative protocol
+3. Everyone who wants to receive events, needs to enable incoming events of that type on the relay.
+
+> *Note: relaying sync events does not need routes, because they are non-routable events. You can setup a nadynative relay for the sole purpose of sharing events, without the need to relay messages or anything else.*
+
+In short: you can create a relay, just to relay events. If you are currently using a relay to communicate with your alliance that is not speaking nadynative, simply set up another one and use it exclusively for event relaying and/or online list sharing.
+
+[^1]: I do not like to use the terms "master" and "slave" and in this context "sender" and "receiver" are the proper terms to use. Sadly, there are still a lot of people who are having an easier time understanding the "old" terms.
