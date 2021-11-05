@@ -53,3 +53,29 @@ is the correct value if you connect to your bot via this URL.
 ```
 
 is the public server that I provide, so your URL will be different.
+
+## Creating a new account
+
+Go to [AOAuth](https://aoauth.org/signup) and enter username and password of your choice. It doesn't have to be related to anything Anarchy Online:
+
+![Signup](img/aoauth-signup.png)
+
+Next, click on "Manage Account" on the top and then the "Verify a new character" link:
+
+![Signup](img/aoauth-verify.png)
+
+Log into Anarchy Online on the character you want to add to your list and send the tell as given. Repeat for all characters you want to be able to authenticate as:
+
+![Signup](img/aoauth-charlist.png)
+
+Then, when you switch your authentication to AOAuth, the WebUI login to your bot looks like this:
+
+You are redirected to AOAuth:
+
+![Signup](img/aoauth-login.png)
+
+You are asked for the character to authenticate as:
+
+![Signup](img/aoauth-choose-char.png)
+
+Pick your char and you're logged in.
