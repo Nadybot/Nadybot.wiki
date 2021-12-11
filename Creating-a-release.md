@@ -11,7 +11,7 @@
 6. Create a new release on GitHub **unstable** branch with proper tag
 7. Merge unstable into stable
 8. `git pull` the new tags into the local checkout
-9. Create the RPM package: `rpkg --path packages/rpm build nadybot/Nadybot`
+9. Create the RPM package: `rpkg --path packages/rpm --config rpkg.user_macros=rpkg.macros build nadybot/Nadybot`
 10. Create the Ubuntu/Debian build:
     1. `cd debian; ./build.sh <release>`
     2. `cd transfer`
