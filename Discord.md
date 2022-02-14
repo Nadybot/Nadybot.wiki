@@ -91,7 +91,7 @@ By default, Nadybot does not allow executing commands via discord channels - onl
 
 On Nadybot 5, you need to enable command execution by doing `!settings save discord_process_commands 1`, which will enable command processing on all channels. If you want to limit this, do `!settings save discord_process_commands_only_in <channel id>`. See above how to get a channel's ID.
 
-On Nadybot 6, you need to create a command mapping to a permission set. Assuming you want to use the "priv" permission set, do `!cmdmap create discordpriv(*) priv`. If you only want to execute commands in one or more channels, use `!cmdmap create discordpriv<channel name or id> priv`
+On Nadybot 6, you need to create a command mapping to a permission set. Assuming you want to use the "priv" permission set, do `!cmdmap create discordpriv(*) priv`. If you only want to execute commands in one or more channels, use `!cmdmap create discordpriv(<channel name or id>) priv`
 
 In order to call any commands with an accesslevel other than "all" on the bot from Discord, you must "link" a Discord user and an AO bot user. This works by requesting to be linked to an AO user from Discord and accepting the link on AO-side.
 
