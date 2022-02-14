@@ -87,7 +87,13 @@ For this, you need to be connected to the Discord via the gateway module. Just r
 
 ## Calling bot commands
 
-In order to call any commands on the bot from Discord, you must "link" a Discord user and an AO bot user. This works by requesting to be linked to an AO user from Discord and accepting the link on AO-side.
+By default, Nadybot does not allow executing commands via discord channels - only via direct messages. 
+
+On Nadybot 5, you need to enable command execution by doing `!settings save discord_process_commands 1`, which will enable command processing on all channels. If you want to limit this, do `!settings save discord_process_commands_only_in <channel id>`. See above how to get a channel's ID.
+
+On Nadybot 6, you need to create a command mapping to a permission set. Assuming you want to use the "priv" permission set, do `!cmdmap create discordpriv(*) priv`. If you only want to execute commands in one or more channels, use `!cmdmap create discordpriv<channel name or id> priv`
+
+In order to call any commands with an accesslevel other than "all" on the bot from Discord, you must "link" a Discord user and an AO bot user. This works by requesting to be linked to an AO user from Discord and accepting the link on AO-side.
 
 You do this by sending a `!extauth request Nadyita` from Discord to the bot **in a direct message** if you want to link your current Discord user to the AO character "Nadyita". Obviously, change "Nadyita" to whatever your AO character is.
 
