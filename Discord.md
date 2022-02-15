@@ -22,19 +22,21 @@ To create one, follow the following steps:
 
 4. (Optional) Upload a fancy avatar or change the nickname of the bot.
 
-5. Click "Copy" on the "Token" section to get it into your clipboard.<br/>
+5. Scroll down to "Privileged Gateway Intents" and activate "SERVER MEMBERS INTENT" and "MESSAGE CONTENT INTENT"
+
+6. Click "Copy" on the "Token" section to get it into your clipboard.<br/>
 ![Copy Token](img/copy-token.png)
 
-6. Configure your bot to use the token with `!settings save discord_bot_token your_copied_token`<br/>
+7. Configure your bot to use the token with `!settings save discord_bot_token your_copied_token`<br/>
 It will instantly try and validate if this is a valid token.
 
-7. Go to the "OAuth2" tab to the left and tick the box with "Bot", select "Administrator" in the new box below, then hit the "Copy" button<br/>
+8. Go to the "OAuth2" tab to the left and tick the box with "Bot", select "Administrator" in the new box below, then hit the "Copy" button<br/>
 ![Invite URL](img/invite-url.png)
 
-8. Paste it in a new browser tab and select your Org's Discord server (you will need Admin permissions there). Click "Authorize" and you're done.<br/>
+9. Paste it in a new browser tab and select your Org's Discord server (you will need Admin permissions there). Click "Authorize" and you're done.<br/>
 ![Invite Page](img/invite-page.png)
 
-9. Turn on your Discord module with<br/>
+10. Turn on your Discord module with<br/>
 `!config mod DISCORD_GATEWAY_MODULE enable all`
 
 The token you copied will be used to log in as the bot. If you watch your bot's log, it should now show you that the Gateway module logs into the gateway and starts receiving events.
