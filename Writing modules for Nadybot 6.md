@@ -146,7 +146,7 @@ Usually, your commands take parameters. Let's say we want the `!foo` command to 
 #[NCA\HandlesCommand("foo")]
 public function fooBarCommand(
     CmdContext $context,
-    #[NCA\Str("bar") string $action
+    #[NCA\Str("bar")] string $action
 ): void {
     // Do things
 }
