@@ -360,6 +360,10 @@ Matches the literal string `string` (case insensitive())
 
 Matches any of the given strings case insensitive, but the help page will only show the first one
 
+#### `#[StrChoice("string1", "string2", "string3")]`
+
+Same as the latter, just the help page will list every option, not just the first. In this case `string1|string2|string3`.
+
 #### `#[Regexp("c[cmops]|c?ss", example: "cc|cm|co|cp|cs|css|ss")]`
 
 Match the given regular expression case insensitive. If `example` is given, use this to describe the parameter in the help page
