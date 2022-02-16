@@ -378,4 +378,4 @@ The given string must match a budatime string
 
 #### `#[PDuration] #[Str("off")]`
 
-The given string must match either a budatime string, or the literal string `off`. The help page renders this properly as `<variable Name>|off`
+The given string must match either a budatime string, or the literal string `off`. The help page renders this properly as `<variable name>|off`
