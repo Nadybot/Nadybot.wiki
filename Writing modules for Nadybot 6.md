@@ -376,6 +376,6 @@ The given string must be a word and not contain any whitespace
 
 The given string must match a budatime string
 
-#### `#[NCA\PDuration] #[NCA\Str("off")]`
+#### `#[PDuration] #[Str("off")]`
 
 The given string must match either a budatime string, or the literal string `off`. The help page renders this properly as `<variable Name>|off`
