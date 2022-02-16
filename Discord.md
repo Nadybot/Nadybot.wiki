@@ -22,7 +22,8 @@ To create one, follow the following steps:
 
 4. (Optional) Upload a fancy avatar or change the nickname of the bot.
 
-5. Scroll down to "Privileged Gateway Intents" and activate "SERVER MEMBERS INTENT" and "MESSAGE CONTENT INTENT"
+5. Scroll down to "Privileged Gateway Intents" and activate "SERVER MEMBERS INTENT" and "MESSAGE CONTENT INTENT"<br/>
+![Intents](img/intents.png)
 
 6. Click "Copy" on the "Token" section to get it into your clipboard.<br/>
 ![Copy Token](img/copy-token.png)
@@ -30,7 +31,7 @@ To create one, follow the following steps:
 7. Configure your bot to use the token with `!settings save discord_bot_token your_copied_token`<br/>
 It will instantly try and validate if this is a valid token.
 
-8. Go to the "OAuth2" tab to the left and tick the box with "Bot", select "Administrator" in the new box below, then hit the "Copy" button<br/>
+8. Go to the "OAuth2" tab, then the "URL Generator" sub-tab to the left and tick the box with "Bot", select "Administrator" in the new box below, then hit the "Copy" button<br/>
 ![Invite URL](img/invite-url.png)
 
 9. Paste it in a new browser tab and select your Org's Discord server (you will need Admin permissions there). Click "Authorize" and you're done.<br/>
@@ -89,7 +90,7 @@ For this, you need to be connected to the Discord via the gateway module. Just r
 
 ## Calling bot commands
 
-By default, Nadybot does not allow executing commands via discord channels - only via direct messages. 
+By default, Nadybot does not allow executing commands via discord channels - only via direct messages.
 
 On Nadybot 5, you need to enable command execution by doing `!settings save discord_process_commands 1`, which will enable command processing on all channels. If you want to limit this, do `!settings save discord_process_commands_only_in <channel id>`. See above how to get a channel's ID.
 
