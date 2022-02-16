@@ -106,11 +106,10 @@ This declares a property `$db` of the class `DB` that should be injected with th
 The `#[NCA\Inject]` ensures that this dependency gets injected automatically after your instance is created.
 
 ```php
-    #[NCA\Setup]
-    public function setup(): void {
-        // Define settings
-        // Add aliases
-    }
+#[NCA\Setup]
+public function setup(): void {
+    // Define settings
+    // Add aliases
 }
 ```
 
