@@ -1,4 +1,4 @@
-# Writing your own module
+# Writing your own module for Nadybot 5
 
 Writing your own modules for Nadybot is still very similar to how it was for Budabot. There are some slight changes, but if you are familiar with the old ways of doing it, you shouldn't have problems with the new ones.
 
