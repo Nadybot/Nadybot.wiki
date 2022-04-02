@@ -283,7 +283,7 @@ By default, we don't render system-messages, relay-hops or the tradebot hop. If 
 
 Most people will never need to touch the hop rendering, except for the display of maybe Discord channel names.
 
-## Writing custom modifiers
+## Writing custom modifiers (Nadybot 6+)
 
 Custom modules can add any number of custom route modifiers. The only thing you have to do is putting them into a file of its own and then registering them.
 
@@ -294,16 +294,30 @@ An example event modifier file `MyModifier.php`:
 
 namespace Nadybot\User\Modules\MY_MODULE;
 
+use Nadybot\Core\Attributes as NCA;
 use Nadybot\Core\EventModifier;
 use Nadybot\Core\Routing\RoutableEvent;
 
-/**
- * @EventModifier("my-modifier")
- * @Description("This modifier does some crazy stuff.
- * Because it's just an example, I won't be
- * writing a proper description, sorry.")
- */
+#[
+	NCA\EventModifier(
+		name: "my-modifier",
+		description: "This modifier does some crazy stuff.\n".
+			"Because it's just an example, I won't be ".
+			"writing a proper description, sorry."
+	),
+	NCA\Param(
+		name: "param-one",
+		type: "bool",
+		description: "This is the first parameter",
+		required: false,
+	),
+]
 class MyModifier implements EventModifier {
+	public function __construct(
+		public bool $paramOne=false
+	) {
+	}
+
 	public function modify(?RoutableEvent $event=null): ?RoutableEvent {
 		// Your code
 	}
@@ -317,17 +331,18 @@ Your module can then parse and register your event modifier in its `@Setup` bloc
 
 namespace Nadybot\User\Modules\MY_MODULE;
 
+use Nadybot\Core\Attributes as NCA;
 use Nadybot\Core\Util;
 use Nadybot\Core\MessageHub;
 
 class MyClass {
-	/** @Inject */
+	#[NCA\Inject]
 	public Util $util;
 
-	/** @Inject */
+	#[NCA\Inject]
 	public MessageHub $messageHub;
 
-	/** @Setup */
+	#[NCA\Setup]
 	public function setup(): void {
 		$spec = $this->util->getClassSpecFromClass(MyModifier::class, "EventModifier");
 		$this->messageHub->registerEventModifier($spec);
