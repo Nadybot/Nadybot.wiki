@@ -275,6 +275,48 @@ public function isDM(): bool;
 
 The most common ones are probably `$context->char->name` for the name of the person who issued the command and `$context->reply()` to send a message into the same channel where the command was issued.
 
+### Defining and using settings
+
+Starting with Nadybot 6, settings should be declared as an attribute of a class property. All settings are derived from `NCA\DefineSetting`:
+
+```php
+/** This is the description of the setting */
+#[NCA\DefineSetting(
+    type: "boolean",
+    name: "keep_head_up",
+    mode: "edit",
+    options: [],
+    accessLevel: "admin"
+)]
+public bool $keepHeadUp = true;
+```
+
+Since that's getting hard to read, there are sane defaults for all of these, plus a derived attribute class for nearly all types. In 95% of all cases, defining settings can be shortened to this:
+
+```php
+/** Hi, I describe what this is doing */
+#[NCA\Setting\Boolean]
+public bool $keepHeadUp = true;
+
+/** I present a choice */
+#[NCA\Setting\Options(options: [
+    "Private channel" => 1,
+    "Org channel" => 2,
+    "Both" => 3,
+])]
+public int $panicChannel = 3;
+
+/** Filter for something. Free-form with pre-defined options to chose from */
+#[NCA\Setting\Text(options: ["Off", "*", ".*"])]
+public string $filterThingy = "Off";
+```
+
+The name of the setting is simply derived from the property's name converted to snake_case. In our case, that's simply `keep_head_up`, `panic_channel` and `filter_thingy`. If you give your properties and variables snake_case names anyway, there's nothing to keep in mind - it will work automatically. The initial value of your property will be used as the initial value for the setting - simple as that.
+
+If something changes the setting's value, then the property will be updated automatically (but not the other way around). So make sure to always read your setting by reading from the property. You can still call `SettingManager::getBool(<setting>)` and the likes, but try to avoid it, because static analysis can detect if you are trying to access an undeclared property.
+
+As mentioned before, changing a setting still needs to be done via a call to `SettingManager::save(<setting>, <value>)`, so don't ever change your setting-linked property unless you want it to diverge from the saved value.
+
 ### A word about help files
 
 Budabot and Nadybot 5 used to require help files in order to get help for a command. Starting with Nadybot 6, this is a thing from the past. The syntax help is generated from your function definition and the help description comes from your phpdoc block before the function. So this:
