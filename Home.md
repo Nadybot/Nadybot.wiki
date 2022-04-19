@@ -20,7 +20,7 @@ Please use [Github Issues](https://github.com/Nadybot/Nadybot/issues) for any bu
 
 ## Installing from Linux packages
 
-Nadybot provides RPM and DEB packages for Ubuntu, CentOS and Fedora. Unless you want to run the bot from source, or use an unsupported Linux distribution, this is the preferred way to install and update the bot.
+Nadybot provides RPM and DEB packages for Ubuntu, CentOS, Fedora and openSUSE Tumbleweed. Unless you want to run the bot from source, or use an unsupported Linux distribution, this is the preferred way to install and update the bot.
 
 [Read how to install and configure Nadybot with packages](Packages).
 
