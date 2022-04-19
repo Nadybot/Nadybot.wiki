@@ -8,10 +8,9 @@ This comes with the additional benefit of a system-wide, secure installation wit
 
 The downside is, that the configuration tool only supports one SQLite database per bot (and not MySQL), but you can always manually change the settings later.
 
-### Ubuntu 18.04
+### Ubuntu 18.04, 20.04 and 21.04
 
-Because Ubuntu 18.04 doesn't ship with PHP7.4, we need to enable the repository
-that provides it alongside with Nadybot:
+Because these Ubuntu versions don't ship with PHP 8.0, we need to enable the repository that provides it alongside with Nadybot:
 
 ```bash
 sudo apt -y install software-properties-common
@@ -21,9 +20,9 @@ sudo apt-get update
 sudo apt -y install nadybot
 ```
 
-### Ubuntu 20.04 or newer
+### Ubuntu 21.10 or newer
 
-Unbuntu 20.04 and newer come with the correct PHP version packaged, so all we need to do is enable the PPA and install Nadybot:
+Unbuntu 21.10 and newer come with the correct PHP version packaged, so all we need to do is enable the PPA and install Nadybot:
 
 ```bash
 sudo apt -y install software-properties-common
@@ -32,11 +31,21 @@ sudo apt-get update
 sudo apt -y install nadybot
 ```
 
-### Fedora 33, 34
+### Fedora 35+
 
 ```bash
 sudo dnf copr enable nadybot/Nadybot
 sudo dnf install -y nadybot
+```
+
+### openSUSE Tumbleweed
+
+openSUSE is supported via automatic copr-builds:
+
+```bash
+zypper addrepo https://copr.fedorainfracloud.org/coprs/nadybot/Nadybot/repo/opensuse-tumbleweed/nadybot-Nadybot-opensuse-tumbleweed.repo
+zypper refresh
+zypper install -y nadybot
 ```
 
 ### CentOS 7
@@ -115,7 +124,7 @@ Otherwise, you should, at some point, see a message that says
 
 ```text
 [ INFO] All Systems ready!
-[ INFO] [Nadybottest] Nadybottest: Nadybot 5.0.1 is now online.
+[ INFO] [Nadybottest] Nadybottest: Nadybot 6.0.0 is now online.
 [ INFO] [Nadybottest] Nadybottest: Checking for new NadyUI release...
 [ INFO] >>> You can now configure this bot at http://127.0.0.1:8080/
 [ INFO] >>> Login with username "Nady" and password "bc10386bf131bbc2225f251f"
