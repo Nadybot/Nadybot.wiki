@@ -221,6 +221,35 @@ CONFIG_DB_HOST=/db
 CONFIG_DB_NAME=nadybot
 ```
 
+#### Using the nadybot-big image
+
+Because it can be a bit painful to run AOChatProxy alongside Nadybot in 2 different containers, I created a separate image at `quay.io/nadyita/nadybot-big`. Again, it comes as `:stable` and `:unstable` and it automatically switches on the proxy if you configure it to.
+
+The following general configuration options exist for the image, which correspond to the AOChatProxy settings with the same name:
+
+```ini
+PROXY_SPAM_BOT_SUPPORT=1/0
+PROXY_SEND_TELLS_OVER_MAIN=1/0
+PROXY_RELAY_WORKER_TELLS=1/0
+```
+
+The proxy needs to define at least 1 worker, on order to activate itself. Workers are defined like this:
+
+```ini
+PROXY_USERNAME_1=Login
+PROXY_PASSWORD_1=PaSSw0rd
+PROXY_CHARNAME_1=Botchar1
+PROXY_CHARNAME_2=Botchar2
+PROXY_CHARNAME_3=Botchar3
+PROXY_CHARNAME_4=Botchar4
+PROXY_USERNAME_5=Login5
+PROXY_PASSWORD_5=PaSSw0rd5
+PROXY_CHARNAME_5=Botchar5
+PROXY_CHARNAME_6=Botchar6
+```
+
+As you can see, you only need to specify username and login if they differ from the last defined one, hopefully making configuration easy enough, even with lots of workers.
+
 ## Developing with Containers
 
 Developing the bot using Containers (Docker, Podman, etc.) is very easy. You basically run the container and mount your local checkout over `/nadybot`.
