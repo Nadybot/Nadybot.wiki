@@ -234,7 +234,9 @@ PROXY_RELAY_WORKER_TELLS=1/0
 ```
 
 `PROXY_SPAM_BOT_SUPPORT`: toggles support for distributing messages sent via spam over workers. This is used for mass messages as well as raid stuff, etc.
+
 `PROXY_SEND_TELLS_OVER_MAIN`: will define whether distributing these messages will also use the main client
+
 `CONFIG_RELAY_WORKER_TELLS`: if set to 1, tells to the workers will be relayed to the bot and commands will be executed. Use this, so people can reply to your workers and don't have to change it to the main char.
 
 
