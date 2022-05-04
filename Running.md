@@ -233,6 +233,8 @@ PROXY_SEND_TELLS_OVER_MAIN=1/0
 PROXY_RELAY_WORKER_TELLS=1/0
 ```
 
+Keep in mind, that you still need to enable using the proxy by passing `CONFIG_USE_PROXY=1` to the bot!
+
 The proxy needs to define at least 1 worker, on order to activate itself. Workers are defined like this:
 
 ```ini
