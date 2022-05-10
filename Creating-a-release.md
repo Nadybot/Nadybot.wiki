@@ -4,7 +4,7 @@
 2. Edit `html/api.json` to the latest release or create a new version with `php generateApiDoc.php > html/api.json`
 3. If new composer modules are required, check for them in the BotRunner.php
 4. Update changelogs:
-    1. `docs/releasenotes.txt`
+    1. Review `CHANGELOG.md`
     2. `packages/rpm/nadybot.spec.rpkg`
     3. `debian/changelog`
 5. git commit the changes without a version tag
