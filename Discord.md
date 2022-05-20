@@ -49,7 +49,7 @@ The token you copied will be used to log in as the bot. If you watch your bot's 
 
 Starting with version 6.0.2, Nadybot supports that the bot creates and tracks Discord invites. This allows the bot to connect the Discord-user and the Anarchy-Online user automatically.
 
-The setting "Rename the Discord name to match the AO name for registered users" is pre-set to `{name}` which will make sure, whenever someone joins the Discord by invitation from the bot, their Discord-name will be changed to their main character name on Anarchy Online.
+The setting "Rename the Discord name to match the AO name for registered users" is pre-set to `{name}` which will make sure, whenever someone joins the Discord by invitation from the bot, their Discord-name will be changed to their main character name on Anarchy Online and they will have the same access level when executing bot-commands.
 
 To receive an invitation to the Discord-server, all members have to do is say `!discord join` and click on the given link. If you don't want all members of the bot to be able to receive an invite, make sure you set the correct access-level for this command.
 
