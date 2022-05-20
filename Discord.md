@@ -45,6 +45,20 @@ It will instantly try and validate if this is a valid token.
 
 The token you copied will be used to log in as the bot. If you watch your bot's log, it should now show you that the Gateway module logs into the gateway and starts receiving events.
 
+## Letting the bot manage invites
+
+Starting with version 6.0.2, Nadybot supports that the bot creates and tracks Discord invites. This allows the bot to connect the Discord-user and the Anarchy-Online user automatically.
+
+The setting "Rename the Discord name to match the AO name for registered users" is pre-set to `{name}` which will make sure, whenever someone joins the Discord by invitation from the bot, their Discord-name will be changed to their main character name on Anarchy Online.
+
+To receive an invitation to the Discord-server, all members have to do is say `!discord join` and click on the given link. If you don't want all members of the bot to be able to receive an invite, make sure you set the correct access-level for this command.
+
+### Automatically assign Discord roles
+
+The bot can also automatically assign Discord roles when someone joins on a bot's invitation. Set "ID of the Discord role to automatically assign to registered users" to the id of the role on discord you want everyone to receive. You can also use a colon-separated list of roles, if you want to assign multiple roles. The role-IDs can be found on the server preferences:
+
+![Role Ids](img/role-id.png)
+
 ## Message relaying
 
 Once you have your Discord access token setup, it is time to set up the routing for your channels.
@@ -67,35 +81,15 @@ Just use the latter version for setting up routes or configuring colors:
 
 `!route add tradebot(*) -> discordpriv(885469241694912522) remove-popups(remove-links=true)`
 
-## Configuring notifications
-
-While message routing hasn't been rolled out to all of the bot, you can specify a channel for receiving notifications.
-
-In order to set this channel, you can either do it manually or use a channel picker.
-
-### Manual way
-
-First of all, enable the Developer Mode in Discord, so you are able to copy & paste channel IDs, which is needed now.
-
-Go to your user settings, choose "Appearance" and scroll all the way down to Developer mode
-
-![Developer Mode](img/developer_mode.png)
-
-Activate it and leave user configuration. From now on, when right clicking on any Discord channel, you get the choice to "Copy ID".
-
-Get the channel id of the channel you want your bot to send notifications into and save it with `!settings save discord_notify_channel your_copied_channel_id`
-
-This, again, will be validated immediately. If your Discord bot does not have access to the channel, you should see an error message, disallowing you to pick that channel.
-
-### Easy way
-
 For this, you need to be connected to the Discord via the gateway module. Just run `!discord notify` and pick a channel. Done.
+
+## Relaying voice-channel join/leave messages
+
+All Discord voice-channels are prefixed with a `< ` in the routing-source list. If you want to see join/leave messages from all voice-channels in your org-chat, do a `!route add discordpriv(<*) -> aoorg`
 
 ## Calling bot commands
 
 By default, Nadybot does not allow executing commands via discord channels - only via direct messages.
-
-On Nadybot 5, you need to enable command execution by doing `!settings save discord_process_commands 1`, which will enable command processing on all channels. If you want to limit this, do `!settings save discord_process_commands_only_in <channel id>`. See above how to get a channel's ID.
 
 On Nadybot 6, you need to create a command mapping to a permission set. Assuming you want to use the "priv" permission set, do `!cmdmap create discordpriv(*) priv`. If you only want to execute commands in one or more channels, use `!cmdmap create discordpriv(<channel name or id>) priv`
 
@@ -104,3 +98,46 @@ In order to call any commands with an accesslevel other than "all" on the bot fr
 You do this by sending a `!extauth request Nadyita` from Discord to the bot **in a direct message** if you want to link your current Discord user to the AO character "Nadyita". Obviously, change "Nadyita" to whatever your AO character is.
 
 Your AO character should have received a message from the bot to either accept or reject the link. Keep in mind that linking these will grant your Discord user essentially the same rights as your AO user. Once connected, you can use commands prefixed by whatever prefix you set from the Discord channel you relay into or with private messages.
+
+### Slash-commands
+
+Starting with Nadybot 6.0.3, we support Discord slash-commands. The number of commands is limited to 100, so only a small amount is initially exposed.
+
+* To list all exposed the slash-commands, use `!discord slash`
+* To expose one or more commands, use `!discord slash add <command1> <command2> …`
+
+Once you've added all command you need, you can use these commands on Discord with `/whois Nady` and so on.
+
+There are 3 operation modes for slash-commands to choose from (`!settings change discord_slash_commands`):
+
+1. **Disabled** - no commands will be registered and the bot will totally ignore any request
+2. **Treat them like regular commands** - Slash-commands usually don't create a visible message to anyone but the person who called them. Using this option, the command itself will be routed to the bot as if it was entered as `!whois Nady` and the reply shown to everyone on Discord and also routed to the bot.
+3. **Make request and reply private** (default) - The bot will process slash-commands, but the request and reply will only be shown to the person sending the command.
+
+A further limitation is that a bot can only register 200 commands within one day. Constantly enabling and disabling the slash-commands will (de-)register them
+
+## FAQ
+
+### Some people are shown by name, some by name#1234. Why?
+
+If you changed your nickname on the server, it's send with every message to the bot and if it's found, it will be used. Those with name#1234 just didn't (have to) change their username.
+It's always preferable to have as many people link their Discord-user to their AO main, so this name will be shown.
+
+### I always get "access denied" when executing commands
+
+Make sure you connected your Discord user and your Anarchy Online chars with `!extauth request <your currently online char>` from Discord.
+
+### I cannot execute any commands on Discord, the bot doesn't do anything
+
+See [Calling Bot commands](#calling-bot-commands) for information how to enable processing of bot-commands on one or more channels
+
+### I enabled Slash-commands, but when I select one, nothing happens
+
+There are 2 things to check:
+
+1. Make sure that the `discord(interaction_create)` event is enabled in `DISCORD_GATEWAY_MODULE`
+2. Make sure you enabled command-processing on the channel with `!cmdmap` (see [above](#calling-bot-commands))
+
+### The bot executes commands in any Discord channel. How do I limit that?
+
+The `!cmdmap`-command can be used to limit this. Remove the one mapping `discordpriv(*)` and then run `!cmdmap add discordpriv(my channel name) priv` (or `!cmdmap discordpriv(my channel id) priv` if the channel-name is not readable on AO)
