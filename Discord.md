@@ -34,7 +34,7 @@ To create one, follow the following steps:
 8. Configure your bot to use the token with `!settings save discord_bot_token your_copied_token`<br/>
 It will instantly try and validate if this is a valid token.
 
-9. Go to the "OAuth2" tab, then the "URL Generator" sub-tab to the left and tick the box with "Bot", select "Administrator" in the new box below, then hit the "Copy" button<br/>
+9. Go to the "OAuth2" tab, then the "URL Generator" sub-tab to the left and tick the boxes with "bot", and "applications.commands", select "Administrator" in the Bot Permissions below, then hit the "Copy" button<br/>
 ![Invite URL](img/invite-url.png)
 
 10. Paste it in a new browser tab and select your Org's Discord server (you will need Admin permissions there). Click "Authorize" and you're done.<br/>
@@ -131,12 +131,24 @@ Make sure you connected your Discord user and your Anarchy Online chars with `!e
 
 See [Calling Bot commands](#calling-bot-commands) for information how to enable processing of bot-commands on one or more channels
 
+### I enabled Slash-commands, but none of them show up
+
+There are 2 possible errors:
+
+1. You don't have slash-command enabled in your client. Go into your clients' settings, choose "Text & Images" on the left and enable "Use slash commands"
+2. Your bot wasn't invited with the applications.commands scope. This is very likely, because we did not advertise this before, nor did the option exist back then.
+   1. Go to [the Discord Developer page](https://discord.com/developers/applications) and log in
+   2. Choose your bot application
+   3. Go to the "OAuth2" tab, then the "URL Generator" sub-tab to the left and tick the boxes with "**bot**", and "**applications.commands**", select "**Administrator**" in the Bot Permissions below, then hit the "Copy" button
+   4. Paste this into a new browser tab and select your Org's Discord server (you will need Admin permissions there). Click "Authorize" and you're done.
+
 ### I enabled Slash-commands, but when I select one, nothing happens
 
-There are 2 things to check:
+There are 3 things to check:
 
 1. Make sure that the `discord(interaction_create)` event is enabled in `DISCORD_GATEWAY_MODULE`
 2. Make sure you enabled command-processing on the channel with `!cmdmap` (see [above](#calling-bot-commands))
+3. Your internet connection from the bot to Discord could have too much latency. The bot has to reply within 3s to a slash command.
 
 ### The bot executes commands in any Discord channel. How do I limit that?
 
