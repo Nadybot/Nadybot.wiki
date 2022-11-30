@@ -31,6 +31,19 @@ sudo apt-get update
 sudo apt -y install nadybot
 ```
 
+### Raspbian based on Debian 10 or 11 (Pi3 and Pi4, 32bit + 64bit)
+
+Because Raspbian doesn't ship with PHP 8.0 yet, we need to enable the repository that provides it alongside with Nadybot:
+
+```bash
+sudo wget -qO /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg
+sudo wget -qO /etc/apt/trusted.gpg.d/nadybot.asc 'http://keyserver.ubuntu.com/pks/lookup?op=get&search=0x8da89f5cec83fe50'
+echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list
+echo "deb https://ppa.launchpadcontent.net/nadybot/release/ubuntu focal main" | sudo tee /etc/apt/sources.list.d/nadybot.list
+sudo apt-get update
+sudo apt -y install nadybot
+```
+
 ### Fedora 35+
 
 ```bash
