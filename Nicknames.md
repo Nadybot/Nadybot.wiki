@@ -1,6 +1,6 @@
 # Nicknames
 
-## What are nicknames
+## What are nicknames?
 
 Nicknames were introduced in Nadybot 6.1.1 and they can be set by anyone with the required rights to run the `!nick`-command. They will be displayed in various places instead of the main's name or the character's name, mainly in the `!online`-list, but you can also configure your routed messages to display them instead.
 
