@@ -8,6 +8,61 @@ This comes with the additional benefit of a system-wide, secure installation wit
 
 The downside is, that the configuration tool only supports one SQLite database per bot (and not MySQL), but you can always manually change the settings later.
 
+### Windows 10/11
+
+I do not provide special packages for Windows, but I'm going to show how to use WSL, the Windows Subsystem for Linux, to use Ubuntu packages on Windows.
+
+#### Install WSL
+
+Unless you've already done so, let's install WSL. To do that, open a powershell and do
+
+```powershell
+wsl --install -d ubuntu
+```
+
+After that, you have to reboot and once the machine is up again, launch `Ubuntu` from the launcher. This can really take some time and after **several minutes**, you're being asked for username and password. Choose whatever you like, it has no impact on the bot itself.
+
+#### Install the bot
+
+Since the bot is just a regular Ubuntu package, start Up the `Ubuntu`-application and run this:
+
+```bash
+sudo apt -y install software-properties-common
+sudo add-apt-repository -y ppa:ondrej/php
+sudo add-apt-repository -y ppa:nadybot/release
+sudo apt-get update
+sudo apt -y install nadybot
+```
+
+Once installation is over, just type `nadybot` to start the interactive configurator. After that, it tells you to start the bot with some `systemctl`-command
+
+#### Start the bot manually
+
+Instead of using systemd, we want to start the bot manually. We do this with the following commands **in Ubuntu**:
+
+```bash
+cd /opt/nadybot
+sudo -u nadybot php main.php /etc/config.php
+```
+
+You have to do this every time you want to start the bot. It won't automatically restart or anything.
+
+#### Start the bot via systemd
+
+Systemd is not enabled by default for WSL, but you can do so like this:
+
+```bash
+echo -e "[boot]\nsystemd=true" | sudo tee /etc/wsl.conf
+```
+
+Then exit Ubuntu and open it again. After that, enable the Nadybot service with
+
+```bash
+systemctl enable --now nadyboot`
+```
+
+This will ensure the service is started and kept up every time you start your `Ubuntu` program on Windows. This is by far the most convenient way.
+
 ### Ubuntu 18.04, 20.04 and 21.04
 
 Because these Ubuntu versions don't ship with PHP 8.0, we need to enable the repository that provides it alongside with Nadybot:
@@ -173,7 +228,7 @@ To run "Nadyraid", you can now start
 sudo systemctl start nadybot@nadyraid
 ```
 
-where "nadyraid" is the name of the filename you chose, just without the `.php` at the end.
+where "nadyraid" is the name of the filename you choose, just without the `.php` at the end.
 
 Once you are happy with that configuration, just
 
