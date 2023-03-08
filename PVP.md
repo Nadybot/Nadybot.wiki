@@ -190,13 +190,11 @@ With the details-link always showing full site-info:
 
 ## Tower tracking
 
-You might have noticed, that there is also a new routing source `site-tracker(*)`. This is used for messages sent from the site tracker, which in turn is used to track tower sites according to certain criteria.
-
 Tower tracking works like this:
 
 * You can create any number of trackers.
 * Each tracker can track sites by certain criteria like controlling org, faction, number of towers, etc. `!nw track add side=clan max_towers=1` tracks all clan-sites with only a CT on them.
-* Each tracker can generate any amount of events from the following list by adding them, separated with space after the filters: `!nw track add side=clan max_towers=1 site-hot site-cold`
+* Each tracker can subscribe to any amount of events (`!nw track events` for the list) from the following list by adding them, separated with space after the filters: `!nw track add side=clan max_towers=1 site-hot site-cold`
   * `gas-change`
   * `site-cold`
   * `site-destroyed`
@@ -206,19 +204,26 @@ Tower tracking works like this:
   * `tower-destroyed`
   * `tower-outcome`
   * `tower-planted`
-* By default, all trackers generate all events
-* Every time a tracker matches, it will generate the corresponding event in the `site-tracker(*)`-channel, which can then be routed anywhere you want.
+* By default, all trackers subscribe to all events
+* Every time a tracker matches the given site *and* event, it will generate a message in the `site-tracker(<id>)`-channel, which can then be routed anywhere you want. So your first tracker will create messages in `site-tracker(1)`, and so on.
+* Use `!nw track` to get a list of the currently installed trackers. You will also get the ability to list all currently matching sites, see where each tracker is routed to, and also see a warning if a tracker isn't routed at all.
 
-It does sound more complicated than it actually is. Let me give you an example:
+Example-event for a gas-change:
+
+![nw tracker example](img/nw-gas-change-2.png)
+
+Sounds complicated? It's not. Let me give you an example:
 
 ### Example 1
 
-We want to track all clan sites going hot, that only have the CT on them - nothing more. Furthermore, we have a level 41 twink, so we want to be able to attack that CT:
+We want to track all clan sites going hot/cold, that only have the CT on them - nothing more. Furthermore, we have a level 41 twink, so we want to be able to attack that CT:
 
-```text
-!nw track add faction=clan max_towers=1 ql=32-52 site-hot
+`!nw track add faction=clan max_towers=1 ql=32-52 site-hot site-cold`
 
-Tracker installed successfully, matching 14 sites.
-```
+![](img/nw-track-add.png)
 
-If you now do a `!route add site-tracker(site-hot) -> aopriv`, you'll be starting to see the messages coming in.
+If you now do a `!route add site-tracker(3) -> aopriv`, you'll be notified in the private channel, whenever one of these sites goes hot.
+
+If you want to see which 76 are matching, use `!nw track show 3`:
+
+![](img/nw-track-show.png)
