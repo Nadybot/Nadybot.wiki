@@ -70,7 +70,7 @@ The new PvP-module uses 3 APIs, plus a constant data stream from the Highway-ser
    1. Tower-changes on a tower site
    1. Attacks on a tower site
    1. Victories on a tower site
-   1. FIelds being abandoned
+   1. Fields being abandoned
 
 This allows the bot at every time to know exactly, which field is at what gas, who owns it, what QL is the CT and also which field is currently under a penalty. The APIs are only queried when the bot starts, all the updates are being streamed in near-realtime. All the calculations, which field is hot for how long, is purely done on the bot. So even if the API or the stream is down for some time, the bot will continue to work.
 
@@ -177,7 +177,14 @@ The event system for the `PVP_MODULE` has been revamped from the ground up. Ever
 * `pvp(tower-planted-neutral)`
 * `pvp(tower-planted-omni)`
 
-The messages sent from `pvp(tower-attack-*)`, and `pvp(tower-outcome)` can be customized  with `!settings change tower_attack_format`, or `!settings change tower_victory_format`, or `!settings change site_abandoned_format` respectively. They default to the old layout of tower attacks and victories, but you are free to use the template variables in any way you see fit.
+The messages sent from `pvp(tower-attack-*)`, and `pvp(tower-outcome)` can be customized  with `!settings change tower_attack_format`, or `!settings change tower_victory_format`, or `!settings change site_abandoned_format` respectively. They default to the old layout of tower attacks and victories, but you are free to use the template variables in any way you see fit, the others will look like this:
+
+![nw-gas-change](img/nw-gas-change.png)
+![nw-gas-change](img/nw-site-hot.png)
+
+With the details-link always showing full site-info:
+
+![nw-event-details](img/nw-event-details.png)
 
 > **Note:** By default, no routes exist from `pvp(*)` to anywhere, so you will not see any PvP-messages unless you `!route add pvp(event) -> target` them!
 
