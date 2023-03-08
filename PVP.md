@@ -206,7 +206,9 @@ Tower tracking works like this:
   * `tower-planted`
 * By default, all trackers subscribe to all events
 * Every time a tracker matches the given site *and* event, it will generate a message in the `site-tracker(<id>)`-channel, which can then be routed anywhere you want. So your first tracker will create messages in `site-tracker(1)`, and so on.
-* Use `!nw track` to get a list of the currently installed trackers. You will also get the ability to list all currently matching sites, see where each tracker is routed to, and also see a warning if a tracker isn't routed at all.
+* Use `!nw track` to get a list of the currently installed trackers. You will also get the ability to list all currently matching sites, see where each tracker is routed to, and also see a warning if a tracker isn't routed at all:
+
+![nw tracker list](img/nw-track-list.png)
 
 Example-event for a gas-change:
 
