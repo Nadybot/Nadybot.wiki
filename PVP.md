@@ -21,7 +21,7 @@ There are 5 levels of gas:
 ### Tower gas
 
 Tower sites only have 75%, 25% and 5% gas. They are always at 75% for 18h, then at 25% for 5h and finally at 5% for 1h, before going back to 75%.
-If a tower field is at 75%, it's "closed", if it's at 25% or 5%, it's "open".
+If a tower field is at 75%, it's "closed" or "cold", if it's at 25% or 5%, it's "open" or "hot".
 
 Depending on the playfield, the tower sites will have different gas timing. The one thing they have in common, is that the time a field closes (goes cold) or opens (goes hot) depends on the time it was planted. There are currently 3 gas timings:
 
