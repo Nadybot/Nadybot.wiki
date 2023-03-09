@@ -23,7 +23,7 @@ There are 5 levels of gas:
 Tower sites only have 75%, 25% and 5% gas. They are always at 75% for 18h, then at 25% for 5h and finally at 5% for 1h, before going back to 75%.
 If a tower field is at 75%, it's "closed" or "cold", if it's at 25% or 5%, it's "open" or "hot".
 
-Depending on the playfield, the tower sites will have different gas timing. The one thing they have in common, is that the time a field closes (goes cold) or opens (goes hot) depends on the time it was planted. There are currently 3 gas timings:
+Depending on the playfield, the tower sites will have different gas timings. The one thing they have in common, is that the time a field closes (goes cold) or opens (goes hot) depends on the time it was planted. There are currently 3 gas timings:
 
 #### EU
 
@@ -31,7 +31,7 @@ Tower sites go to 75% between 20:00 UTC and 21:00 UTC. The exact time depends on
 
 #### US
 
-Tower sites go to 75% between 04:00 UTC and 05:00 UTC. The exact time depends on the minute and second the site was planted. If the site as planted at XX:15:25, then it will go to 75% at 04:15:25, to 25% at 22:15:15 and to 5% at 03:15:25 every day.
+Tower sites go to 75% between 04:00 UTC and 05:00 UTC. The exact time depends on the minute and second the site was planted. If the site was planted at XX:15:25, then it will go to 75% at 04:15:25, to 25% at 22:15:15 and to 5% at 03:15:25 every day.
 
 #### Legacy aka. Dynamic
 
@@ -40,7 +40,7 @@ Tower sites will go to 75% at the hour, minute and second they were planted ever
 ### Exception
 
 All your org's Tower sites also get hot, whenever you attack another tower site. The duration is once again depending on your sites' plant time.
-The sites will go hot between 1h and 2h and the temporary gas-change will stop at the minute and second your site was planted. If a tower site is currently hot, because of an attack you made, it's said to be "in penalty".
+Your sites will be hot between 1h and 2h and the temporary gas-change will stop at the minute and second your site was planted. If a tower site is currently hot, because of an attack you made, it's said to be "in penalty".
 
 > **Example:** Your sites were planted at 18:15:25 and 07:52:11. You are attacking another site at 20:20:20. Both of your sites will go hot immediately. The first one until 22:15:25 and the second one until 21:52:11, as weird as it sounds.
 
@@ -48,9 +48,9 @@ Things to note:
 
 After the site penalty has ended, it will go back to the gas it would usually have at this time. If that happens to be 25%, it will simply stay at 25%.
 
-Your site will always have the lower gas value of your penalty (25%) and its regular gas. So if, during the 1h-2h penalty, our site would go to 5%, it *will* go to 5% for 1h. If you hot a site already in 5%, it will stay in 5% until it should go back to 75%, in which case it's either really back to 75% (when your penalty is over), or back to 25%, because your site is still in penalty.
+Your site will always have the lower gas value of your penalty (25%) and its regular gas. So if, during the 1h-2h penalty, your site would go to 5%, it *will* go to 5% for 1h. If you hot your own site, and it was already at 5% gas, it will stay at 5% until it should go back to 75%, in which case it's either really back to 75% (when your penalty is over), or back to 25%, because your site is still in penalty.
 
-Every time to attack another tower, that timer will reset.
+Every time you attack another tower, that timer will reset.
 
 > **Example:** Your sites were planted at 18:15:25 and 07:52:11. You are attacking another site at 20:20:20. Both of your sites will go hot immediately. The first one until 22:15:25 and the second one until 21:52:11. You don't stop at this one tower, though, and kill the whole site. At 20:53:17, you kill the CT. If you don't attack anything else form then on, your sites will be in penalty until 22:15:25 and 22:52:11.
 
