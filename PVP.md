@@ -2,7 +2,7 @@
 
 The tower- und pvp-modules in general have always received insufficient attention, because I've never been much into PvP, and the game mechanics are rather strange. It also didn't help that Funcom changed them at some point during one of the breaks.
 
-I decided to rewrite the old `TOWER_MODULE` and replace it with a `PVP_MODULE` that can be used alongside, because some people might not like the way some things are done now.
+I decided to leave the old `TOWER_MODULE` as is, and write a completely new `PVP_MODULE` that can be used alongside, because some people might not like the way some things are done there.
 
 ## Excursion: Game mechanics
 
