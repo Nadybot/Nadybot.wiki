@@ -27,22 +27,22 @@ Depending on the playfield, the tower sites will have different gas timings. The
 
 #### EU
 
-Tower sites go to 75% between 20:00 UTC and 21:00 UTC. The exact time depends on the minute and second the site was planted. If the site as planted at XX:15:25, then it will go to 75% at 20:15:25, to 25% at 14:15:25 and to 5% at 19:15:25 every day.
+Tower sites go to 75% between 20:00 UTC and 21:00 UTC. The exact time depends on the minute and second the site was planted. If the site as planted at `XX:15:25`, then it will go to 75% at `20:15:25`, to 25% at `14:15:25` and to 5% at `19:15:25` every day.
 
 #### US
 
-Tower sites go to 75% between 04:00 UTC and 05:00 UTC. The exact time depends on the minute and second the site was planted. If the site was planted at XX:15:25, then it will go to 75% at 04:15:25, to 25% at 22:15:15 and to 5% at 03:15:25 every day.
+Tower sites go to 75% between 04:00 UTC and 05:00 UTC. The exact time depends on the minute and second the site was planted. If the site was planted at `XX:15:25`, then it will go to 75% at `04:15:25`, to 25% at `22:15:15` and to 5% at `03:15:25` every day.
 
 #### Legacy aka. Dynamic
 
-Tower sites will go to 75% at the hour, minute and second they were planted every day. If the site was planted at 18:25:15, it will go to 75% at 18:25:15, to 25% at 12:25:15, and to 5% at 17:25:15 every day.
+Tower sites will go to 75% at the hour, minute and second they were planted every day. If the site was planted at `18:25:15`, it will go to 75% at `18:25:15`, to 25% at `12:25:15`, and to 5% at `17:25:15` every day.
 
 ### Exception
 
 All your org's Tower sites also get hot, whenever you attack another tower site. The duration is once again depending on your sites' plant time.
 Your sites will be hot between 1h and 2h and the temporary gas-change will stop at the minute and second your site was planted. If a tower site is currently hot, because of an attack you made, it's said to be "in penalty".
 
-> **Example:** Your sites were planted at 18:15:25 and 07:52:11. You are attacking another site at 20:20:20. Both of your sites will go hot immediately. The first one until 22:15:25 and the second one until 21:52:11, as weird as it sounds.
+> **Example:** Your sites were planted at `18:15:25` and `07:52:11`. You are attacking another site at `20:20:20`. Both of your sites will go hot immediately. The first one until `22:15:25` and the second one until `21:52:11`, as weird as it sounds.
 
 Things to note:
 
@@ -52,7 +52,7 @@ Your site will always have the lower gas value of your penalty (25%) and its reg
 
 Every time you attack another tower, that timer will reset.
 
-> **Example:** Your sites were planted at 18:15:25 and 07:52:11. You are attacking another site at 20:20:20. Both of your sites will go hot immediately. The first one until 22:15:25 and the second one until 21:52:11. You don't stop at this one tower, though, and kill the whole site. At 20:53:17, you kill the CT. If you don't attack anything else form then on, your sites will be in penalty until 22:15:25 and 22:52:11.
+> **Example:** Your sites were planted at `18:15:25` and `07:52:11`. You are attacking another site at `20:20:20`. Both of your sites will go hot immediately. The first one until `22:15:25` and the second one until `21:52:11`. You don't stop at this one tower, though, and kill the whole site. At `20:53:17`, you kill the CT. If you don't attack anything else form then on, your sites will be in penalty until `22:15:25` and `22:52:11`.
 
 ---
 
@@ -86,9 +86,10 @@ You can get a list of all playfields with sites (`!nw lc`) of all sites in a pla
 
 ### `!nw hot`
 
-The successor of the ordinary `!hot`-command always show which sites are currently planted and at 25% or 5% gas. Since this can be a lot (since all EU- and US-timing sites will be hot roughly at the same time), there are ways for you to filter down sites that you are not interested in:
+The successor of the ordinary `!hot`-command always shows which sites are currently planted and at 25% or 5% gas. Since this can be a lot (since all EU- and US-timing sites will be hot roughly at the same time), there are ways for you to filter down sites that you are not interested in:
 
 * Add `clan`, `omni` or `neutral` to only show sites owned by these factions.
+* Add `penalty` to only show sites which are currently in penalty.
 * Add `pw` or any other playfield to only show sites in this playfield. Works only once.
 * Add a number, e.g. `60`, to show only sites that a level 60 character can attack.
 * Add a number range, e.g. `99-110` to show only sites where the CT has  a QL between 99 and 110.
@@ -135,9 +136,13 @@ You can also refine your search for victories with
 
 Show a list of site which currently don't have a CT planted. It will also show, how long until someone can plant a new CT.
 
-### `!nw sites <org>`
+### `!nw stats [<duration>]`
 
-You can get a list of all sites of a given org by using this command:
+Get some statistics about number of attacks/victories per faction. By default, the statistics cover the last 24h, but using a `<duration>` of `1w` or something else, you can get statistics about the last week, and so on.
+
+### `!nw sites [<org>]`
+
+You can get a list of all sites of a given org (or yours, if `<org>` is not given) by using this command:
 
 ![`nw sites nadybot testers`](img/nw-sites.png)
 
@@ -151,42 +156,44 @@ This gives you the 20 orgs with the highest amount of points to spend on contrac
 
 The event system for the `PVP_MODULE` has been revamped from the ground up. Every event that I could think of, now produces messages coming from the `pvp()`-channel:
 
-* `pvp(gas-change-clan)`
-* `pvp(gas-change-neutral)`
-* `pvp(gas-change-omni)`
-* `pvp(site-cold-clan)`
-* `pvp(site-cold-neutral)`
-* `pvp(site-cold-omni)`
-* `pvp(site-destroyed-clan)`
-* `pvp(site-destroyed-neutral)`
-* `pvp(site-destroyed-omni)`
-* `pvp(site-hot-clan)`
-* `pvp(site-hot-neutral)`
-* `pvp(site-hot-omni)`
-* `pvp(site-planted-clan)`
-* `pvp(site-planted-neutral)`
-* `pvp(site-planted-omni)`
-* `pvp(tower-attack)`
-* `pvp(tower-attack-own)`
-* `pvp(tower-destroyed-clan)`
-* `pvp(tower-destroyed-neutral)`
-* `pvp(tower-destroyed-omni)`
-* `pvp(tower-outcome)`
-* `pvp(tower-outcome-own)`
-* `pvp(tower-planted-clan)`
-* `pvp(tower-planted-neutral)`
-* `pvp(tower-planted-omni)`
+* `pvp(gas-change-clan)` (gas change for a clan-site)
+* `pvp(gas-change-neutral)` (gas-change for a neutral site)
+* `pvp(gas-change-omni)` (gas-change for an omni-site)
+* `pvp(site-cold-clan)` (A clan site goes cold)
+* `pvp(site-cold-neutral)` (A neutral site goes cold)
+* `pvp(site-cold-omni)` (An omni site goes cold)
+* `pvp(site-destroyed-clan)` (A clan site is destroyed/abandoned)
+* `pvp(site-destroyed-neutral)` (A neutral site is destroyed/abandoned)
+* `pvp(site-destroyed-omni)` (An omni site is destroyed/abandoned)
+* `pvp(site-hot-clan)` (A clan site goes hot)
+* `pvp(site-hot-neutral)` (A neutral site goes hot)
+* `pvp(site-hot-omni)` (A omni site goes cold)
+* `pvp(site-planted-clan)` (A clan CT is planted)
+* `pvp(site-planted-neutral)` (A neutral CT is planted)
+* `pvp(site-planted-omni)` (An omni CT is planted)
+* `pvp(tower-attack)` (Someone attacks a tower site)
+* `pvp(tower-attack-own)` (Someone attacks you org's tower site)
+* `pvp(tower-destroyed-clan)` (A non-ct tower is destroyed/terminated on a clan tower field)
+* `pvp(tower-destroyed-neutral)` (A non-ct tower is destroyed/terminated on a neutral tower field)
+* `pvp(tower-destroyed-omni)` (A non-ct tower is destroyed/terminated on an omni tower field)
+* `pvp(tower-outcome)` (A tower site got destroyed/abandoned. Contains information about the attackers)
+* `pvp(tower-outcome-own)` (One of your org's sites got destroyed or abandoned)
+* `pvp(tower-planted-clan)` (A non-ct tower is planted on a clan tower field)
+* `pvp(tower-planted-neutral)` (A non-ct tower in planted on a neutral tower field)
+* `pvp(tower-planted-omni)` (A non-ct tower is planted on an omni tower field)
+* `pvp(unplanted-sites)` Sends a message every hour with a list of unplanted tower sites
 
-The messages sent from `pvp(tower-attack-*)`, and `pvp(tower-outcome)` can be customized  with `!settings change tower_attack_format`, or `!settings change tower_victory_format`, or `!settings change site_abandoned_format` respectively. They default to the old layout of tower attacks and victories, but you are free to use the template variables in any way you see fit, the others will look like this:
-
-![nw-gas-change](img/nw-gas-change.png)
-![nw-gas-change](img/nw-site-hot.png)
-
-With the details-link always showing full site-info:
-
-![nw-event-details](img/nw-event-details.png)
+All messages sent from `pvp(*)`, except for `pvp(unplanted-site)` can be customized via `!config PVP_MODULE`. All of them should have reasonable defaults, but your mileage may vary of course. You are free to use the template variables in any way you see fit, all of them have proper documentation.
 
 > **Note:** By default, no routes exist from `pvp(*)` to anywhere, so you will not see any PvP-messages unless you `!route add pvp(event) -> target` them!
+
+Useful defaults:
+
+* `!route add pvp(unplanted-sites) -> aoorg`
+* `!route add pvp(tower-attack) -> aoorg` or `!route add pvp(tower-attack) -> aopriv`
+* `!route add pvp(tower-outcome) -> aoorg` or `!route add pvp(tower-outcome) -> aopriv`
+* `!route add pvp(unplanted-sites) -> aoorg`
+
 
 ## Tower tracking
 
