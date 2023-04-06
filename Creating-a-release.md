@@ -5,7 +5,7 @@
 3. If new composer modules are required, check for them in the BotRunner.php
 4. Update changelogs:
     1. Review `CHANGELOG.md`
-    2. `packages/rpm/nadybot.spec.rpkg`
+    2. `packages/rpm/nadybot.spec.rpkg` (make sure to edit `release`!)
     3. `debian/changelog`
 5. git commit the changes without a version tag
 6. Create a new release on GitHub **unstable** branch with proper tag
