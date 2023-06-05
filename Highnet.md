@@ -5,7 +5,7 @@
 Highnet is a network between all Nadybots that acts a lot like Darknet/Lightnet, except that it uses the org- and raid-bots to distribute messages, instead of tells.
 Much like Darknet, Highnet has a set of "channels" that the bot can subscribe to and much like Darknet, you can only send messages to channels, you are receiving messages for.
 
-The difference is, that you don't subscribe or unsubscribe to channels, but you route them, or not, or you block them, or not. More about this later. The other difference is that messages are not send/received via tells, but via network packets to our server, so Highnet isn't prone to the Anarchy Online rate-limit for sending or receiving data. Displaying the messages, of course, falls under the rate limit of the channel we display them on.
+The difference is, that you don't subscribe or unsubscribe to channels, but you route them, or not, or you block them, or not. More about this later. The other difference is that messages are not sent/received via tells, but via network packets to our server, so Highnet isn't prone to the Anarchy Online rate-limit for sending or receiving data. Displaying the messages, of course, falls under the rate limit of the channel we display them on.
 
 Highnet does not employ a central instance to filter messages. Instead, our approach allows each bot to autonomously determine whom to block or allow, be it an individual, a channel, or a dimension. Chit-chat is not discouraged, nor is it prohibited. We want you to enjoy your experience on Highnet.
 
