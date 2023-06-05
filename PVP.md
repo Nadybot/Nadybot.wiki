@@ -194,7 +194,6 @@ Useful defaults:
 * `!route add pvp(tower-outcome) -> aoorg` or `!route add pvp(tower-outcome) -> aopriv`
 * `!route add pvp(unplanted-sites) -> aoorg`
 
-
 ## Tower tracking
 
 Tower tracking works like this:
