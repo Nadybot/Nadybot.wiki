@@ -29,7 +29,7 @@ Routing `aoorg -> highnet(chat)` will automatically route every communication of
 
 Highnet is setup by default for all new Nadybots and those that automatically accept new features. Those that don't need to do a `!config mod HIGHNET_MODULE enable all`. If you wanna be 100% sure, you can also do a `!highnet reset`, which will reset all Highnet-routes and configs to their default. Check that it's working with `!highnet`. You should see something like
 
-> Connected to the following Highnet channels: PVM, PVP, Chat, RP, WTS, WTB and FFA with XXX client attached \[instructions]
+> Connected to the following Highnet channels: PVM, PVP, Chat, RP, WTS, WTB and FFA with XXX clients attached \[instructions]
 
 If you get an error-message, it will tell you what the issue is.
 
