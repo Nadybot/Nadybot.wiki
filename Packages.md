@@ -58,7 +58,7 @@ echo -e "[boot]\nsystemd=true" | sudo tee /etc/wsl.conf
 Then exit Ubuntu and open it again. After that, enable the Nadybot service with
 
 ```bash
-systemctl enable --now nadyboot`
+systemctl enable --now nadybot`
 ```
 
 This will ensure the service is started and kept up every time you start your `Ubuntu` program on Windows. This is by far the most convenient way.
