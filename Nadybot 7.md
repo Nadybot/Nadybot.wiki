@@ -112,3 +112,23 @@ $vars['worker'] = [
 By now, you've probably already guessed why we prefer TOML for configuring the bot …
 
 Currently, the bot doesn't support all the parameters that the old AOChatProxy offered. If needed, they might be re-added later on as config switches in the bot, not in the config itself.
+
+## Speed issues with BlockingFilesystemDriver
+
+Nadybot 7 fully relies on Amphp3's implementation of async filesystem access. Depending on the libraries and PHP modules available on your system, the bot will automatically choose the most stable driver available.
+
+Sadly, Amphp3's ParallelFilesystemDriver has issues on a lot of systems (Windows, Raspberry Pi), so the bot will switch to a blocking, non-async driver called `BlockingFilesystemDriver`. This is far from great, and if you can, you should leverage the power of true async filesystem access by using `libuv`.
+
+### Installing php-uv
+
+The solution is to use `libuv`, a cross-platform event-based filesystem- and network-layer that supports proper async access, meaning: more speed, less CPU usage. You should try to use it if possible for the best experience.
+
+#### Installing on Raspberry Pi
+
+Given that PHP 8.2 is the current default installation for  the Raspberry Pi, the php-uv extension can be compiled and activated like this:
+
+```bash
+apt install libuv1-dev php-dev pkg-php-tools
+pecl install channel://pecl.php.net/uv-0.3.0
+echo "extension=uv.so" > /etc/php/8.2/cli/conf.d/20-uv.ini
+```
