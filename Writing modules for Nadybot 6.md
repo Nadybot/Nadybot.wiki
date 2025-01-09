@@ -45,7 +45,7 @@ use Nadybot\Core\ModuleInstance;
 ]
 class FooController extends ModuleInstance {
     #[NCA\Inject]
-    DB $db;
+    public DB $db;
 
     #[NCA\Setup]
     public function setup(): void {
