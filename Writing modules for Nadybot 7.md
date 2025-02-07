@@ -177,7 +177,7 @@ public function fooCommand(CmdContext $context, int ...$count): void {
 
 This will match `!foo`, followed by any number of numbers.
 
-If you need more complex paprameters, like items, playfields, character names, look into `Nadybot/src/Core/ParamClass`. Everything that is derived from `PBase` can be used as a parameter type:
+If you need more complex paprameters, like items, character names, tower fields, look into `Nadybot/src/Core/ParamClass`. Everything that is derived from `PBase` can be used as a parameter type:
 
 ```php
 /** Another weird command */
@@ -237,7 +237,7 @@ public function fooCommandOne(CmdContext $context, string $char): void {
 }
 
 #[NCA\HandlesCommand("foo")]
-public function fooCommandTwo(CmdContext $context, PWord $char): void {
+public function fooCommandTwo(CmdContext $context, #[NCA\WordStr] string  $char): void {
     // Do things
 }
 ```
@@ -253,7 +253,7 @@ public function fooCommandOne(CmdContext $context, PCharacter $char, ?int $level
 }
 ```
 
-By simply allowing null, the parameter is marked as optional. This will now match `!foo Nady 70` as well as just `!foo nady`. Optional parameters can appear anywhere in your argument list, but if they are after a greedy parameter like `string`, they will probably never match. You can counter this with the class `PNonGreedy` instead of string.
+By simply allowing null, the parameter is marked as optional. This will now match `!foo Nady 70` as well as just `!foo nady`. Optional parameters can appear anywhere in your argument list, but if they are after a greedy parameter like `string`, they will probably never match. You can counter this with the attribute `#[NonGreedy]` to the string.
 
 ### The CmdContext object
 
@@ -392,6 +392,37 @@ this renders into
 
 If you need more examples, just look at existing commands. If something is missing, just let me know.
 
+### Command polymorphism
+
+If multiple commands' command and help text is identical, Nadybot will automatically group them, and display them as multiple ways to call the same command:
+
+```php
+/** I am the command */
+#[NCA\HandlesCommand("foo")]
+public function fooCommandOne(
+    CmdContext $context,
+    PCharacter $char,
+    int $level
+): void { }
+
+/** I am the command */
+#[NCA\HandlesCommand("foo")]
+public function fooCommandTwo(
+    CmdContext $context,
+    int $level,
+    PCharacter $char,
+): void { }
+```
+
+This will render to:
+
+```text
+I am the command
+    !foo <char> <level>
+or
+    !foo <level> <char>
+```
+
 ### Parameter attributes
 
 #### `#[Str("string")]`
@@ -410,17 +441,66 @@ Same as the latter, just the help page will list every option, not just the firs
 
 Match the given regular expression case insensitive. If `example` is given, use this to describe the parameter in the help page
 
-#### `#[PWord]`
+#### `#[WordStr]`
 
 The given string must be a word and not contain any whitespace
 
-#### `#[PDuration]`
+#### `#[NumberStr]`
+
+The given string must only consist of digits. Usually used together with another option, otherwise, just use a plain `int` type.
+
+#### `#[FilenameStr]`
+
+Used to match characters that are allowed for filenames, not paths!
+
+#### `#[NonGreedy]`
+
+Turn a greedy string match into a non-greedy one. Usually a plain `string` will try to match as much as possible, so you cannot add an optional argument, because it would never match. To prevent this, use non-greedy matches.
+
+#### `#[Quantity]`
+
+Match a number, followed by an optional `x` or `*`.
+
+#### `#[NonNumberStr]` and `#[NonNumberWord]`
+
+Match either a string consisting of anything, but only numbers, or a single word consisting of anything but only numbers.
+
+#### `#[DurationStr]`
 
 The given string must match a budatime string
 
-#### `#[PDuration] #[Str("off")]`
+#### `#[DurationStr] #[Str("off")]`
 
 The given string must match either a budatime string, or the literal string `off`. The help page renders this properly as `<variable name>|off`
+
+#### `#[ClusterGradeStr]`, `#[ImplantSlotStr]`
+
+Matches the regexp of the corresponding enums, so that they can later be converter into an enum via `ClusterGrade::from()` or `ImplantSlot::from()`. Usually used together with another `#[Str()]`, so it's either the enum or a given string.
+
+### Enums
+
+You can also use enums as parameters to commands, but only if the implement `EnumParameterInterface`, which the most important ones do:
+
+* Faction
+* Ability
+* ImplantSlot
+* Profession
+* ClusterGrade
+
+Example:
+
+```php
+    /** Do something  */
+    #[NCA\HandlesCommand('mycommand')]
+    #[NCA\Help\Example('<symbol>mycommand 120 enf')]
+    public function myCommand(
+        CmdContext $context,
+        int $level,
+        Profession $prof
+    ): void {
+        // Do things
+    }
+```
 
 ## Async requests
 
@@ -478,7 +558,8 @@ class XXX {
 
 ### Timeouts
 
-All async Amphp-calls can be made to time out after a given time. You do that by passing a so called `CancellationToken` to async functions, one of them being `TimeoutCancellation`:
+All async Amphp-calls can be made to time out after a given time. You do that by passing a so called `CancellationToken` to async functions, one of them being `TimeoutCancellation`.
+If the cancellation criteria is met (in our case, a timeout is reached), the function will throw a `CancelledException`, and have the original exception that cancelled the operation available via `->getPevious()` (in our case a `TimeoutException`)
 
 ```php
     use Amp\{TimeoutCancellation, TimeoutException};
@@ -492,7 +573,61 @@ All async Amphp-calls can be made to time out after a given time. You do that by
             new Request('http://my.url'),
             new TimeoutCancellation(10)
         );
-    } catch (TimeoutException) {
-        // Timeout after 10s
+    } catch (CancelledException $e) {
+        if ($e->getPrevious() instanceof TimeoutException) {
+            // Timeout after 10s
+        } else {
+            // Other cancellation exception
+        }
     }
 ```
+
+Of course, if the only cancellation token passed is your timeout, you can just skip the second check.
+
+### Async loops
+
+A very common thing is also looping over a connection, reading all packages, parsing them, reacting to them, and so on.
+Assuming you have a main loop that looks like this:
+
+```php
+public function loop(ConnectionInterface $connection): void {
+    while (null !== ($package = $connection->receive())) {
+        // Handle the package
+    }
+    $this->logger->notice("Connection to XXX closed.");
+}
+```
+
+When you just call this from within your setup function (Don't! Ever!), your setup function will not finish before your loop has finished. Your bot will continue to work, and accept further commands, but what you really want is to push this processing out of the current processing layer.
+Amphp3 allows you to do that via `EventLoop::queue($this->loop(...), $param1)`. This will instantly continue execution, and only run the function the next time the event loop has a little break.
+
+### Parallelism
+
+You can also run mutiple things "in parallel" (I'm putting that in quotation marks, because they are not run in parallel, Amphp3 doesn't use threads or multiple processes, just a clever event loop) by either using `Amp\Pipeline` or plain `async()`-wrapper.
+
+#### Using `Amp\Pipeline`
+
+```php
+$data = Pipeline::fromIterable($listOfURLs)
+    ->concurrent(5)
+    ->map($this->downloadUrl(...))
+    ->toArray();
+```
+
+This will call `$this->downloadUrl()` for all URLs in `$listOfURLs` and store the result into `$data`, maintaining the order, so `$data[2]` contains the content of `$listOfURLs[2]`. It's running up to 5 jobs in parallel. This is probably the easiest way to achieve controlled parallelism.
+
+#### Using `async()`
+
+Coming back to the above example, you can do:
+
+```php
+$procs = [];
+foreach ($listOfUrls as $url) {
+    $procs []= async($this->downloadUrl(...), $url);
+}
+$data = await($procs);
+```
+
+While this might look simpler, it's a lot less controlled, because it will run as many "jobs" in parallel as there are items in `$listOfURLs`. The result will be an array of `$url => function result`, which is handy though.
+
+If you need to react to exceptions, please read the real documentation about it, this is just to give a rough overview.
