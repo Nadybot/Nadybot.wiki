@@ -9,10 +9,10 @@ The hardest bit is probably configuring the chatbot-APIs
 
 ## Translation-command
 
-The new `!translate`-command^[Previously, this was in a separate package that utilized a non-legal wrapper for Google Translate] can be used to translate between a very long list of languages. There are 3 ways of calling it:
+The new `!translate`-command[1] can be used to translate between a very long list of languages. There are 3 ways of calling it:
 
 1. `!translate <from>..<to> <text>`, e.g. `!translate de..en Ich komme leider ein wenig später, weil meine Katze noch zum Arzt muss` for translating from German to English
-2. `!translate <from> <text>`, e.g. `!translate de Katzenohrentätowierungspostleitzahlenumstellungsproblematik`^[Yes, that word exists and means: The problem you get when postal codes change and your cat still has the old one tattooed in – which happened in Germany in 1993] for translating from German to the default language
+2. `!translate <from> <text>`, e.g. `!translate de Katzenohrentätowierungspostleitzahlenumstellungsproblematik`[2] for translating from German to the default language
 3. `!translate <text>`, e.g. `!translate No hay nada que no exista` for translating into the default language while trying to auto-detect the source language.
 
 If you want to know which languages are supported, use `!translate languages` to get a list with the language codes and the full name of the corresponding language.
@@ -48,3 +48,7 @@ Once you have your token saved, you have to choose a model. You can do that dire
 In order to chat with your model, simply use `!ai <text>`. The conversation context is not preserved between reboots, and not shared for direct tells. Whether to share it between all public channels is a setting that's on by default. Keep in mind that sharing the conversation could expose information you didn't intend to share with others.
 
 Most chat AIs use Markdown for communicating with the bot. Because Nadybot is limited by whatever Anarchy Online supports, it means we have to parse markdown and convert it to AO-parseable markup. That sounds easy, but for things like tables, it's currently not possible, so depending on the model you're chatting with, your output could look weird. We'll try to make this experience better over time, but the current state of things is that it might look awkward.
+
+---
+[1] Previously, this was in a separate package that utilized a non-legal wrapper for Google Translate
+[2] Yes, that word exists and means: The problem you get when postal codes change and your cat still has the old one tattooed in – which happened in Germany in 1993
