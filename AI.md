@@ -51,4 +51,5 @@ Most chat AIs use Markdown for communicating with the bot. Because Nadybot is li
 
 ---
 [1] Previously, this was in a separate package that utilized a non-legal wrapper for Google Translate
+
 [2] Yes, that word exists and means: The problem you get when postal codes change and your cat still has the old one tattooed in – which happened in Germany in 1993
